@@ -1,6 +1,6 @@
-# Reviewing the proof
+# Proof guide
 
-The public library entry point is [FlatSpectrum.lean](FlatSpectrum.lean). All paths below refer to this repository. The labels refer to results in the companion argument. The repository distributes the Lean implementation and verification evidence.
+The public library entry point is [FlatSpectrum.lean](FlatSpectrum.lean). All paths below refer to this repository. The labels refer to results in [the paper](paper/spectral.pdf).
 
 ## The external input
 
@@ -25,6 +25,10 @@ For the exponents $2,4,\ldots,2d$, the extra condition on character order, $\ope
 5. [Alternating paths](FlatSpectrum/Paths.lean), [switches](FlatSpectrum/Switch.lean) and [termination](FlatSpectrum/PathsLoop.lean) give the [repair theorem](FlatSpectrum/Finish.lean). The proof accounts for two requests at the same vertex.
 6. [The finite spectral bounds](FlatSpectrum/Graph.lean#L120) and [the final theorem](FlatSpectrum/Theorem.lean#L87) give both normalized limits for a single graph sequence. The statement allows a repeated degree eigenvalue. [Boundary tests](FlatSpectrum/Examples.lean) include a disconnected graph.
 7. [The energy consequence](FlatSpectrum/Theorem.lean#L105) uses the largest even degree at most the prescribed density times the order. [The standalone client](checks/TopCheck.lean#L51) checks the epsilon form in [Nikiforov (2016), Conjecture 5](https://arxiv.org/pdf/1604.04275v3#page=2).
+
+## Correspondence with the paper
+
+The proofs share the same statements. The paper constructs primitive frequencies using smooth cutoffs and gives a random rounding argument for Lemma 5. The Lean implementation uses a bounded recurrence for the primitive frequencies. It proves the signing estimate directly, constructs prime-order circulants first and restricts them to the desired order. The final paragraph of Section 6 describes this alternative proof of Lemma 5. The formal proof does not assume the general theorems of Latała or Lovett and Meka.
 
 ## Interpreting the evidence
 

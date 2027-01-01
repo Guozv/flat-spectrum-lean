@@ -14,7 +14,7 @@ abstract: >-
   prime-field specialization of Rojas-León (2024), Theorem 4, as an
   explicit hypothesis. Includes a standalone check of the quantifiers in
   Nikiforov's Conjecture 5. Developed with substantial assistance from
-  OpenAI Codex and released for independent review.
+  OpenAI Codex. The mathematical exposition and LaTeX sources are included.
 keywords:
   - Lean 4
   - formal verification

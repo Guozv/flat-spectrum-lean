@@ -1,0 +1,43 @@
+\documentclass[10pt,twoside]{article}
+\usepackage[paperwidth=174mm,paperheight=246mm,textwidth=135mm,textheight=202mm,centering,headheight=14pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{accent}{HTML}{155763}
+\definecolor{ink}{HTML}{172F40}
+\hypersetup{colorlinks=true,citecolor=accent,linkcolor=accent,urlcolor=accent}
+\setlength{\bibsep}{4pt}
+\renewcommand{\bibfont}{\small\raggedright}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\T}{^{\mathsf T}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Cb}{C_{\rm bin}}
+\newcommand{\Fp}{F_n^+}
+\newcommand{\Fb}{F_n^0}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\papertitle}{Flat nontrivial spectra at a prescribed graph density}
+\newcommand{\running}{Flat spectra at fixed density}
+\newcommand{\mast}[1]{\thispagestyle{plain}
+\noindent{\raggedright\fontsize{17.6}{20.4}\bfseries\color{ink}\selectfont\papertitle\par}
+\vspace{7pt}\noindent{\sffamily\large\color{accent}#1\par}\vspace{12pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\thepage}
+\fancyhead[LO]{\footnotesize\itshape\running}
+\fancyhead[RE]{\footnotesize\itshape Ziyang Guo}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\belowcaptionskip}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi: \nolinkurl{#1}}}
+\allowdisplaybreaks[2]
+\clubpenalty=5000 \widowpenalty=5000
+\raggedbottom

@@ -4,7 +4,9 @@
 
 **Ziyang Guo · Lean 4.37.1 · Mathlib v4.37.1 · Apache-2.0**
 
-This repository is open for independent review. The general results are **conditional on one explicit mathematical input**, [`FlatSpectrum.RojasLeon`](FlatSpectrum/Equidistribution.lean#L184), a specialization of [Rojas-León (2024), Theorem 4](https://arxiv.org/pdf/2207.12439v3#page=14). The formalization leaves the cited theorem as a parameter. The [review guide](REVIEW.md) details the correspondence and the proof steps that follow from it.
+[Read the paper (PDF)](paper/spectral.pdf) · [LaTeX source](paper/spectral.tex) · [Lean theorems](FlatSpectrum/Theorem.lean) · [Proof guide](PROOF.md)
+
+The general results are **conditional on one explicit mathematical input**, [`FlatSpectrum.RojasLeon`](FlatSpectrum/Equidistribution.lean#L184), a specialization of [Rojas-León (2024), Theorem 4](https://arxiv.org/pdf/2207.12439v3#page=14). The formalization leaves the cited theorem as a parameter. The [proof guide](PROOF.md) details the correspondence and the proof steps that follow from it.
 
 ## What the theorems say
 
@@ -44,10 +46,14 @@ lake env lean checks/TopCheck.lean
 
 The [recorded output](evidence/TopCheck.log) includes the types and the axiom lists. Read both. The hypothesis `external : RojasLeon` appears in the type. The axiom lists contain only `propext`, `Classical.choice`, and `Quot.sound`. The [verification record](evidence/verification.json) gives hashes of the checked files and the [replay log](evidence/replay.log) identifies every project module.
 
+## The paper
+
+The [paper](paper/spectral.pdf) gives the mathematical argument, including the graph energy application and the prime-order circulant construction. The [proof guide](PROOF.md) explains how the Lean proof obtains the preliminary graph by deterministic restriction. Build the paper from the repository root with Tectonic 0.17.0 using `cd paper && tectonic spectral.tex`.
+
 ## How to contribute
 
-[Open an issue](https://github.com/Guozv/flat-spectrum-lean/issues) with the version or commit, a declaration name, and a precise mathematical concern or a reproducer. Especially useful checks include the external hypothesis, the spectral normalization, and the order of quantifiers. See [REVIEW.md](REVIEW.md).
+[Open an issue](https://github.com/Guozv/flat-spectrum-lean/issues) with the version or commit, a declaration name, and a precise mathematical concern or a reproducer. Especially useful checks include the external hypothesis, the spectral normalization, and the order of quantifiers. See [PROOF.md](PROOF.md).
 
-OpenAI Codex substantially assisted with proof development, Lean implementation, checking, and documentation. Independent mathematical review is welcome. No claim of priority or peer review is made.
+OpenAI Codex substantially assisted with proof development, Lean implementation, checking, and documentation.
 
 See [CITATION.cff](CITATION.cff) for citation metadata and [LICENSE](LICENSE) for the Apache-2.0 license.

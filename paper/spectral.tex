@@ -1,0 +1,158 @@
+\input{layout}
+\hypersetup{pdftitle={Flat nontrivial spectra at a prescribed graph density},pdfauthor={Ziyang Guo}}
+\begin{document}
+\mast{Ziyang Guo}
+\noindent\textbf{Abstract.}
+We construct simple regular graphs whose largest absolute nontrivial eigenvalue asymptotically attains the trace lower bound. The degree divided by the number of vertices may approach any fixed number strictly between zero and one. The argument first constructs fractional circulant matrices by matching Fourier magnitudes on a torus and applying equidistribution of Gauss sums. We then restrict to a prescribed order, round the entries symmetrically and repair all degree errors by short alternating paths at a cost negligible in operator norm. A separate discrepancy argument gives symmetric circulant examples of prime order. We explain the consequence for the fixed-density energy problem of Nikiforov.
+
+\section{Statement and scope}
+Write $J$ for the all-ones matrix. For a simple $k$-regular graph of order $n$ with adjacency matrix $A$, put
+$\lambda_*(A)=\|A-(k/n)J\|_{\rm op}$. The constant vector is removed. The sum of the squares of the other eigenvalues is $k(n-k)$, so
+\[
+ \lambda_*(A)\ \ge\ \sqrt{k(n-k)/(n-1)} .
+\]
+
+\begin{theorem}\label{thm:regular}
+Suppose $0<\rho<1$, $k=k_n$ is an integer with $0\le k<n$, $nk$ is even, and $k/n\to\rho$. Then for every sufficiently large $n$ there is a simple $k$-regular graph with
+\[
+ \lambda_*(A)\le(1+o(1))\sqrt{\rho(1-\rho)n}.
+\]
+In particular, its energy $\mathcal E(A)=\sum_i|\lambda_i(A)|$ is asymptotic to $\sqrt{\rho(1-\rho)}\,n^{3/2}$.
+\end{theorem}
+
+The estimate controls the maximum absolute nontrivial eigenvalue. It allows $o(n)$ of the nontrivial eigenvalues to be small. Theorem~\ref{thm:regular} applies to each sequence of admissible orders and degrees as above. Its construction uses no rate of equidistribution. The result concerns fixed interior densities. It gives no uniform relative estimate when the density approaches zero or one.
+
+\paragraph{Structure of the proof.}
+Sections~2 and~3 construct a fractional circulant using a Fourier matching argument and the variable-characteristic equidistribution theorem of Rojas-Le\'on~\cite{rojas}. Section~4 passes to a simple graph of the required order and corrects its degrees. Section~5 gives the energy consequence. Section~6 preserves the circulant structure at prime orders and also gives a deterministic route to the preliminary graph in Section~4.
+
+\input{tex/transfer}
+
+\section{Simultaneously correcting all degrees}
+
+We first obtain symmetric zero-one matrices with a small sum of squared degree errors. All subsequent changes preserve symmetry and zero diagonal. Write $\omega=k/n$.
+
+\begin{lemma}\label{lem:prelim}
+There are adjacency matrices $A_0$ of simple graphs on $n$ vertices with
+\[
+ \|A_0-\omega J\|_{\rm op}\le(1+o(1))\sigma\sqrt n,\qquad
+ \|A_0\mathbf1-k\mathbf1\|_2^2=o(n^2).
+\]
+\end{lemma}
+\begin{proof}
+Let $Q$ be the least prime at least $n$, so $Q/n\to1$ by the prime number theorem. Take the first $n$ rows and columns of the symmetric matrix in Theorem~\ref{thm:seed}, giving a principal submatrix $U$. All row and column averages of $U$ are $\rho+o(1)$ uniformly. Set $P=I-J/n$ and
+\[
+ D=PUP-U+\omega J,\qquad
+ \delta=\frac{\max_{i,j}|D_{ij}|}{\min(\omega,1-\omega)},\qquad
+ C=\omega J+(1-\delta)PUP .
+\]
+Subtracting both means and adding back the grand mean shows $\delta=o(1)$. Since $C=(1-\delta)U+\delta\omega J+(1-\delta)D$, the entries lie in $[0,1]$ and differ uniformly from those of $U$ by $o(1)$. Thus $\max_i\sum_j C_{ij}(1-C_{ij})=o(n)$. We have $C\mathbf1=k\mathbf1$ and $\|C-\omega J\|_{\rm op}\le(1+o(1))\sigma\sqrt n$ by compression.
+
+Round above the diagonal with independent Bernoulli variables of means $C_{ij}$, reflect and remove the diagonal. For the strictly upper triangular part of the error the maximum row and column variance sums are $o(n)$, and the sum of fourth moments is $o(n^2)$ by boundedness. Lata{\l}a's bound \cite[Theorem~2]{latala} gives expected operator norm $o(\sqrt n)$. Reflection costs at most a factor of two and removal of the diagonal at most one more in operator norm. Fix an outcome with $\|A_0-C\|_{\rm op}=o(\sqrt n)$. Applying the error to $\mathbf1$ gives the degree bound.
+\end{proof}
+
+\begin{lemma}[Degree repair]\label{lem:repair}
+Under the hypotheses of Theorem~\ref{thm:regular}, let $A_0$ be a simple graph with $\|A_0-\omega J\|_{\rm op}=O(\sqrt n)$ and $\sum_i h_i^2=o(n^2)$, where $h_i=|\deg_{A_0}(i)-k|$. There is a simple $k$-regular graph $A$ with $\|A-A_0\|_{\rm op}=o(\sqrt n)$.
+\end{lemma}
+\begin{proof}
+Write $H=\sum_i h_i^2$. At each vertex issue $h_i$ requests, all with sign $+$ for a deficit and $-$ for an excess. Their total is even by the handshake identity and the parity of $nk$. Pair them arbitrarily. There are
+$M=\tfrac12\sum_i h_i=o(n^{3/2})$ pairs and $\max h_i=o(n)$.
+The case $M=0$ is immediate.
+
+We serve a pair with endpoints $a,b$ by toggling an alternating path. A plus requires a missing edge and a minus requires a present edge. For equal signs use a path of length three with those signs on its ends, allowing a triangle when $a=b$. For opposite signs use a path of length four. Internal vertices are distinct and different from the endpoints. Only the endpoints change degrees, by one unit per request. All path choices refer to the current graph.
+
+We maintain two bounds on the use of internal vertices. Each appearance as an internal vertex is counted once. At an internal vertex adjacent along the path to endpoint $i$ also add $h_i$ to its load. Before each step exclude vertices with at least
+\[
+ B_n=1+\left\lceil \sqrt{M/\sqrt n}\right\rceil
+\]
+internal appearances, or with load at least $\sqrt H$, from use as internal vertices. Exclude the endpoints as well. Since $B_n=o(\sqrt n)$, $M/B_n=o(n)$ and the total load is at most $H$, only $o(n)$ vertices are excluded. Notice that later use of a vertex as an endpoint remains possible.
+
+We justify the existence of every required path under these rules. Every current degree is between its initial and target values, so both the number of neighbors and the number of nonneighbors of each vertex are of order $n$, uniformly. Also the number of past edge toggles is at most $4M=o(n^2)$. For any two disjoint vertex sets $U,V$ of sizes bounded below by a fixed positive fraction of $n$, the current number of cross edges is
+\[
+ \omega|U||V|+O\!\left(\sqrt{n|U||V|}\right)+O(M).
+\]
+This follows by applying the initial norm bound to their indicators. The same estimate holds for missing edges with $\omega$ replaced by $1-\omega$. These estimates are uniform even when the sets depend on previous choices.
+
+Choose disjoint linear-sized sets $U,V$ of eligible first and last internal vertices satisfying the required endpoint adjacencies. This is possible even for identical eligible lists, by taking small subsets in succession. For equal signs the required edge or nonedge between $U$ and $V$ exists by the estimates above. For opposite signs take a third disjoint linear-sized set $W$ of eligible vertices, reserving space for it when choosing $U,V$. All but $o(n)$ vertices of $W$ have a partner of the required type in $U$, since a linear-sized exceptional set would violate the cross-count estimate. The same holds for $V$. A common good vertex in $W$ gives the path. Thus the procedure terminates with a simple graph of the required degree.
+
+It remains to control the operator norm. Write the signed sum of changes as
+\[
+ A-A_0=X+X^\top+Z ,
+\]
+where $X$ records endpoint-to-internal changes, oriented from the endpoint, and $Z$ records the internal edges symmetrically. Count repeated toggles with their signs. Each row of $X$ has absolute sum at most $h_i$. Each column has weighted load at most $\sqrt H+\max_i h_i=o(n)$, since the first and last internal vertices are distinct. For every vector $v$,
+\[
+ \|Xv\|^2\le\sum_{i,j}h_i|X_{ij}|v_j^2\le
+ (\sqrt H+\max_i h_i)\|v\|^2 .
+\]
+The absolute row sums of $Z$ are at most $2B_n=o(\sqrt n)$. This gives the asserted norm bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:regular}]
+Apply Lemmas~\ref{lem:prelim} and \ref{lem:repair}. Write the remaining eigenvalues as $\lambda_2,\ldots,\lambda_n$, counting multiplicity after removing the constant direction. Then
+\[
+ \frac{k(n-k)}{\lambda_*(A)}
+ \le \sum_{i=2}^n|\lambda_i|
+ \le\sqrt{(n-1)k(n-k)} .
+\]
+Both endpoints are asymptotic to $\sigma n^{3/2}$, and $k=O(n)$.
+\end{proof}
+
+\section{Fixed-density graph energy}
+In Conjecture~5 of \cite{nikiforov}, the density $0<c\le1/2$ is fixed and the graph may have at most $cn^2/2$ edges. Choosing the even degree $k=2\lfloor cn/2\rfloor$ in Theorem~\ref{thm:regular} gives precisely this edge constraint and
+\[
+ \mathcal E(A)\sim\sqrt{c(1-c)}\,n^{3/2}.
+\]
+This also gives the density $1/6$ asked about in Question~14 of \cite{nikiforov}. The regular result addresses Conjecture~4 for sequences with interior limiting density. The full range of degrees in that conjecture is outside the fixed-density argument.
+
+There is a shorter route to the edge-budget statement which bypasses degree repair. For the symmetric fractional matrix $B$ of Theorem~\ref{thm:seed}, with $\rho=c$, write $Y=B-cJ$. Then $\|Y\|_F^2\sim c(1-c)Q^2$ and
+\[
+ \|B\|_*\ge\|Y\|_F^2/\|Y\|_{\rm op}-cQ
+ \ge(\sqrt{c(1-c)}-o(1))Q^{3/2},
+\]
+where $\|\cdot\|_*$ denotes the nuclear norm. Round to the nearest integer symmetrically and erase the diagonal. The Frobenius cost is $o(Q)$ by \eqref{eq:frac} and $\min(x^2,(1-x)^2)\le x(1-x)$ on $[0,1]$. For the largest prime $Q\le n$, add $n-Q=o(n)$ isolated vertices and delete any edges above the budget. Their number is $o(n^2)$ since the rounded density tends to $c$. The total nuclear norm cost is $o(n^{3/2})$ by Cauchy--Schwarz. This proves the same energy lower bound without any random matrix estimate.
+
+
+\section{Preserving circulant structure at prime orders}
+
+\begin{proposition}
+For odd primes $Q$ and even degrees $k_Q$ with $k_Q/Q\to\rho\in(0,1)$, the graphs in Theorem~\ref{thm:regular} can be chosen circulant.
+\end{proposition}
+\begin{proof}
+We record a rounding estimate. Let $M$ be a real $m\times d$ matrix with $d\le m$ and entries of absolute value at most one. For $x\in[0,1]^d$ put $V=\sum_i\min(x_i,1-x_i)$. Then there exists $y\in\{0,1\}^d$ with
+\begin{equation}\label{eq:round-disc}
+ \|M(y-x)\|_\infty\le C\sqrt{V\log(16m/V)},
+\end{equation}
+interpreted as zero for $V=0$.
+
+Any $h$ columns admit a signed sum of sup norm at most $C_1\sqrt{h\log(16m/h)}$. Indeed, apply the partial coloring lemma of Lovett and Meka \cite[Theorem~4 in the preprint]{lovett} to the $m$ restricted row vectors with common threshold $4\sqrt{\log(16m/h)}$. Pass to exact saturation of at least half the coordinates by compactness as the tolerance tends to zero. Starting from zero, repeat on the unsaturated coordinates with their current values as the starting point. The successive bounds sum to the claimed estimate since the active dimensions at least halve.
+
+First let $x$ have dyadic entries. At stage $j$, going from the finest denominator down to $2$, add or subtract $2^{-j}$ on the coordinates with odd numerator at denominator $2^j$ to reach denominator $2^{j-1}$. Choose the signs by the preceding bound, reversing all signs if needed so that the sum of the distances to $\{0,1\}$ does not increase. This is possible by concavity of $\min(t,1-t)$ on $[0,1]$. The number of active columns is at most $\min(d,2^j V)$. As $h\log(16m/h)$ is increasing up to $m$, the stage costs at most $C_1 2^{-j/2}\sqrt{V\log(16m/V)}$. Sum over $j$ and use dyadic approximation and finiteness of the possible outputs to get \eqref{eq:round-disc}.
+
+Take $h_Q$ from Theorem~\ref{thm:seed}. Set its entry at zero to zero, and adjust its mean over the nonzero positions to $k_Q/(Q-1)$ by mixing with the constant one or zero there. The mixing coefficient tends to zero since $\rho$ is interior. This changes every nontrivial Fourier sum by $o(\sqrt Q)$ and leaves the sum of distances to $\{0,1\}$ of order $o(Q)$, since $\min(t,1-t)\le2t(1-t)$. The function remains even.
+
+Use one representative from each pair $\{t,-t\}$ of nonzero positions. In \eqref{eq:round-disc} take the rows $\cos(2\pi jt/Q)$, $0\le j<Q$. The total error in every Fourier sum is $o(\sqrt Q)$, including the constant component. The selected number of nonzero positions is even and differs from $k_Q$ by $o(\sqrt Q)$. Flip the necessary pairs, adding $o(\sqrt Q)$ to the maximum error. The resulting even binary kernel vanishes at zero and specifies the required simple circulant graph.
+\end{proof}
+
+\newpage
+\paragraph{A deterministic proof of Lemma~\ref{lem:prelim}.}
+The proof of the prime-order proposition uses only Theorem~\ref{thm:seed} and the rounding argument above. It also works along a sequence of prime orders tending to infinity, with repetitions allowed. For each $n$ let $Q$ be the least prime at least $n$, put $d=2\lfloor kQ/(2n)\rfloor$, and choose a $d$-regular circulant with adjacency matrix $A_Q$. Since $Q/n\to1$ and $d/Q\to\rho$, we have
+\[
+ Y=A_Q-(d/Q)J_Q,\qquad L=\|Y\|_{\rm op}\le(1+o(1))\sigma\sqrt Q.
+\]
+Let $A_0$ be the principal submatrix on $n$ vertices. Compression and $n|d/Q-k/n|\le 2$ give
+$\|A_0-(k/n)J_n\|_{\rm op}\le L+2$.
+If $u$ indicates the omitted vertices, then $Y\mathbf1=0$ shows that the row sums of the retained block of $Y$ are the retained coordinates of $-Yu$. Consequently
+\[
+ \|A_0\mathbf1-k\mathbf1\|_2
+ \le L\sqrt{Q-n}+2\sqrt n=o(n).
+\]
+This proves both bounds in Lemma~\ref{lem:prelim}.
+
+\paragraph{Formalization.}
+The \href{https://github.com/Guozv/flat-spectrum-lean}{Lean 4 implementation} uses this deterministic argument and proves the signing estimate directly. Its general results take the prime-field specialization of Theorem~4 of Rojas-Le\'on~\cite{rojas} as an explicit hypothesis. The library proves the passage from that hypothesis to Lemma~\ref{lem:gauss}.
+
+\paragraph{Acknowledgment.}
+OpenAI Codex assisted with the constructions, proofs, Lean implementation, literature searches and preparation of the manuscript.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
