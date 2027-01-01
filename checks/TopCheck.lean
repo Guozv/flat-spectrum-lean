@@ -6,6 +6,42 @@ open scoped Classical
 set_option pp.funBinderTypes true
 set_option pp.proofs false
 
+#check FlatSpectrum.prime_cyclic_sets
+#print axioms FlatSpectrum.prime_cyclic_sets
+#check FlatSpectrum.primeFourier
+#print axioms FlatSpectrum.primeFourier
+#check FlatSpectrum.matching_exact
+#print axioms FlatSpectrum.matching_exact
+#check FlatSpectrum.harmonic_frames
+#print axioms FlatSpectrum.harmonic_frames
+#check FlatSpectrum.turan_linear_asymptotic
+#print axioms FlatSpectrum.turan_linear_asymptotic
+#check FlatSpectrum.turan_attained
+#print axioms FlatSpectrum.turan_attained
+#check FlatSpectrum.turan_linear_witnesses
+#print axioms FlatSpectrum.turan_linear_witnesses
+#check FlatSpectrum.welch_bound
+#print axioms FlatSpectrum.welch_bound
+#check FlatSpectrum.power_lower
+#print axioms FlatSpectrum.power_lower
+#check FlatSpectrum.FourierSet.trace_le
+#print axioms FlatSpectrum.FourierSet.trace_le
+
+#print FlatSpectrum.FourierSet
+#print FlatSpectrum.PrimeFourier
+#print FlatSpectrum.cyclicMin
+#print FlatSpectrum.traceScale
+#print FlatSpectrum.rootPhase
+#print FlatSpectrum.Transfer.FractionalKernel
+#print FlatSpectrum.Transfer.sigma
+#print FlatSpectrum.Transfer.orderR
+#print FlatSpectrum.Circulant.IsCirculant
+#print FlatSpectrum.harmonicFrame
+#print FlatSpectrum.IsHarmonicFrame
+#print FlatSpectrum.frameCoherence
+#print FlatSpectrum.welchNumber
+#print FlatSpectrum.turan
+
 #check FlatSpectrum.flat_spectra
 #print axioms FlatSpectrum.flat_spectra
 #check FlatSpectrum.graph_energy_sequence

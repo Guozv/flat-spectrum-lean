@@ -1,0 +1,91 @@
+\section{Symmetric rounding at an exact degree}\label{sec:round}
+
+The kernel in Proposition~\ref{thm:seed} is close to binary in total variance. Rounding its entries one at a time could cost order $p$ in a single Fourier sum. We first prove a simultaneous bound in terms of the total distance to the endpoints. The argument follows the small-defect rounding method of \cite[Section~6]{Asymptotically2026} and \cite[Section~6]{Nearly2026}. See also \cite[Section~3]{Ultraflat2026} for rounding with prescribed phases.
+
+\subsection{Signing a subfamily of columns}
+
+\begin{lemma}\label{lem:sign}
+Let $B\in[-1,1]^{m\times h}$ with $1\le h\le m$. Some $s\in\{-1,1\}^h$ satisfies
+\[
+ \|Bs\|_\infty\le C_0\sqrt{h\log(16m/h)}
+\]
+for an absolute constant $C_0$.
+\end{lemma}
+
+\begin{proof}
+One can deduce the estimate by iterating the partial coloring theorem of Lovett and Meka \cite[Theorem~4]{lovett}. We give a counting proof to make the input to the rounding step explicit.
+
+Put $c=\log(16m/h)$ and $\Delta=6\sqrt{hc}$. For a uniform random sign vector $s$, round each coordinate of $Bs/\Delta$ to a nearest integer, with a fixed rule for ties. Write $b(s)\in\ZZ^m$ for the resulting label. For any row sum $Y$,
+\[
+ \mathbb E\exp(tY)\le \exp(ht^2/2),\qquad
+ \Pr(|Y|\ge u)\le 2\exp(-u^2/(2h))\quad(u\ge0)
+\]
+by $\cosh x\le\exp(x^2/2)$ and exponential Markov bounds. Consequently
+\[
+ \mathbb E|b_i(s)|
+ \le 2\sum_{j\ge1}\exp(-18c(j-1/2)^2)
+ \le 3\exp(-9c/2).
+\]
+The last bound follows by a geometric series since $c\ge\log16$. In particular
+$\mathbb E[c\|b(s)\|_1]\le3mc\exp(-9c/2)\le h/100$,
+using $m/h=\exp(c)/16$. Jensen's inequality yields
+\begin{equation}\label{eq:many}
+ \sum_s\exp(-c\|b(s)\|_1)\ge2^h\exp(-h/100).
+\end{equation}
+
+Suppose that two vectors with the same label always differ in fewer than $h/8$ positions. Fixing one of them, the size of its fiber is bounded by
+$4^{h/8}(1+1/4)^h$, by summing $4^{-j}$ over words at distance $j$. On the other hand
+\[
+ \sum_{b\in\ZZ^m}\exp(-c\|b\|_1)
+ =\left(1+\frac{2e^{-c}}{1-e^{-c}}\right)^m
+ \le \exp(4me^{-c})=\exp(h/4).
+\]
+Multiplying these bounds contradicts \eqref{eq:many}, since
+$(\log4)/8+\log(5/4)+1/4<\log2-1/100$.
+
+Half the difference of two such separated vectors is a partial signing. It fixes at least $h/8$ coordinates and has row sums of modulus at most $\Delta/2$. Repeat on the remaining columns. With $H(u)=\sqrt{u\log(16m/u)}$, the ratio $H(7u/8)/H(u)$ is bounded away from one for $0<u\le m$, and $H$ is increasing there. Summing the geometric majorant proves the lemma.
+\end{proof}
+
+\subsection{Rounding a vector close to the cube vertices}
+\begin{lemma}\label{lem:round}
+Let $M\in[-1,1]^{m\times d}$, $d\le m$, and $x\in[0,1]^d$. Write
+$V=\sum_i\min(x_i,1-x_i)$. There is $y\in\{0,1\}^d$ with
+\begin{equation}\label{eq:round}
+ \|M(y-x)\|_\infty\le C\sqrt{V\log(16m/V)} ,
+\end{equation}
+where the right side is zero for $V=0$.
+\end{lemma}
+
+\begin{proof}
+If $V=0$, take $y=x$. Start with dyadic entries of denominator $2^J$. At step $j$ from $J$ down to $1$, the current entries have denominator $2^j$. On the $h$ coordinates with odd numerator, add or subtract $2^{-j}$ according to Lemma~\ref{lem:sign} applied to their columns. Both choices of the overall sign stay within the cube and give denominator $2^{j-1}$. The function $u\mapsto\min(u,1-u)$ is concave, so at least one choice does not increase the total distance to the endpoints.
+
+Each active coordinate contributes at least $2^{-j}$ before the step. Thus $h\le\min(m,2^jV)$, and the step costs at most
+\[
+ C_0\,2^{-j}H(h)\le C_0\,2^{-j/2}\sqrt{V\log(16m/V)}
+\]
+when $h>0$. For the last inequality use monotonicity up to $m$ and distinguish $2^j V\le m$ from $2^j V>m$. Summation proves \eqref{eq:round}. For general $x$ use dyadic approximations and pass to a subsequence with a constant binary output. The right side is continuous down to $V=0$.
+\end{proof}
+
+\subsection{Keeping opposite residues together}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $h=h_p$ be as in Proposition~\ref{thm:seed}. Adjust the total mass to $k$ by setting
+\[
+ g=\begin{cases}
+  \dfrac{k}{\rho p}h,& k\le\rho p,\\[5pt]
+  1-\dfrac{p-k}{(1-\rho)p}(1-h),& k>\rho p.
+ \end{cases}
+\]
+This preserves evenness and the range $[0,1]$. Every nonconstant Fourier sum is multiplied by a number in $[0,1]$. All changes have the same sign, so $\sum_t|g(t)-h(t)|=|k-\rho p|=o(p)$. As $\min(u,1-u)\le2u(1-u)$ on $[0,1]$ and the minimum function is $1$-Lipschitz, we get
+\[
+ \sum_t\min(g(t),1-g(t))\le 2\sum_t h(t)(1-h(t))+|k-\rho p|=o(p).
+\]
+
+Choose one representative from each nonzero pair $\{t,-t\}$, and denote the resulting set by $R$. Apply Lemma~\ref{lem:round} to $(g(t))_{t\in R}$ with the $p$ rows $(\cos(2\pi at/p))_{t\in R}$, including $a=0$. The error bound is $o(\sqrt p)$ because $V/p\to0$ and $u\log(16/u)\to0$ as $u\downarrow0$.
+
+Take both members of each selected pair and omit zero. For every frequency the difference from the corresponding sum for $g$ has modulus at most twice the rounding bound plus $g(0)$. In particular the selected cardinality is even and differs from $k$ by $o(\sqrt p)$. We can insert or remove exactly half this difference in pairs, since $0\le k/2\le |R|$. Each change costs at most two in every sum. The final set $S$ is symmetric, has exactly $k$ nonzero elements and satisfies
+\[
+ D_p(S)\le (1+o(1))\sigma\sqrt p.
+\]
+As $k/p\to\rho$, the right-hand scale in \eqref{eq:sharp} is asymptotic to $\sigma\sqrt p$. The lower bound from Parseval completes the proof.
+\end{proof}

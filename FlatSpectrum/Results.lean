@@ -11,7 +11,7 @@ open Filter Topology
 open scoped Classical
 namespace FlatSpectrum
 
-/-- Section 5 for every 0 < ρ ≤ 1/2, under exactly the two analytic inputs
+/-- Section 9 for every 0 < ρ ≤ 1/2, under exactly the two analytic inputs
 displayed here. Both the edge constraint and the limit use the same graphs. -/
 theorem fixed_density_sequence {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1/2)
     (matching : MatchingInput ρ) (gauss : GaussInput) :

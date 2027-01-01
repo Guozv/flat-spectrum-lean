@@ -1,22 +1,24 @@
 cff-version: 1.2.0
-message: "Please cite the exact version of the Lean source used in your verification."
+message: "Please cite the specific version used. The paper, Lean sources and verification evidence are included."
 type: software
-title: "Flat nontrivial spectra at a prescribed graph density"
+title: "Asymptotically optimal circulant graphs of prime order at prescribed density"
 authors:
   - family-names: Guo
     given-names: Ziyang
-version: "1.0.0"
+version: "2.0.0"
 repository-code: "https://github.com/Guozv/flat-spectrum-lean"
+date-released: 2027-01-01
 license: Apache-2.0
 abstract: >-
-  A Lean 4 formalization of spectral and graph energy bounds for regular
-  simple graphs at a fixed limiting density. The general results take the
-  prime-field specialization of Rojas-León (2024), Theorem 4, as an
-  explicit hypothesis. Includes a standalone check of the quantifiers in
-  Nikiforov's Conjecture 5. Developed with substantial assistance from
-  OpenAI Codex. The mathematical exposition and LaTeX sources are included.
+  Lean proofs and an English manuscript on the minimum Fourier peak of
+  symmetric subsets of prime cyclic groups at fixed interior density.
+  Applications concern harmonic frames, power sums on the unit circle,
+  and graph energy. The prime-field specialization of Theorem 4 of
+  Rojas-León (2024) is an explicit hypothesis of the general construction.
+  OpenAI Codex substantially assisted in the development.
 keywords:
+  - combinatorics
+  - circulant graphs
+  - harmonic frames
+  - power sums
   - Lean 4
-  - formal verification
-  - spectral graph theory
-  - graph energy

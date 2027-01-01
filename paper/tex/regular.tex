@@ -1,0 +1,86 @@
+\section{Regular graphs of arbitrary order}\label{sec:regular}
+
+We now give an application in which the cyclic symmetry can be lost. The following result also follows from Xu's quantitative bound \cite[Theorem~1(i)]{xu2026}. The proof here uses a principal submatrix of the circulant constructed in Section~\ref{sec:round}.
+
+\begin{corollary}\label{thm:regular}
+Let $n\to\infty$, $0\le k=k_n<n$, $nk$ even and $k/n\to\rho\in(0,1)$. There are simple $k$-regular graphs on $n$ vertices with
+\[
+ \lambda_*(A)=(1+o(1))\sqrt{\rho(1-\rho)n}.
+\]
+The same graphs have energy $\mathcal E(A)=\sum_i|\lambda_i(A)|$ asymptotic to $\sqrt{\rho(1-\rho)}\,n^{3/2}$.
+\end{corollary}
+
+\begin{lemma}[Restriction]\label{lem:prelim}
+Under these assumptions and with $\omega=k/n$, there are adjacency matrices $A_0$ of simple graphs on $n$ vertices with
+\[
+ \|A_0-\omega J_n\|_{\op}\le (1+o(1))\sigma\sqrt n,\qquad
+ \|A_0\one-k\one\|_2^2=o(n^2).
+\]
+\end{lemma}
+\begin{proof}
+Let $p$ be the least prime at least $n$. Then $p/n\to1$. Take $d=2\lfloor kp/(2n)\rfloor$. Since $d/p\to\rho$, Theorem~\ref{thm:main} gives a $d$-regular circulant with adjacency matrix $A_p$ and
+\[
+ Y=A_p-(d/p)J_p,\qquad L=\|Y\|_{\op}\le(1+o(1))\sigma\sqrt p.
+\]
+Let $A_0$ be the principal submatrix on any $n$ vertices. Compression and $n|d/p-\omega|\le2$ give $\|A_0-\omega J_n\|_{\op}\le L+2$. Let $u$ indicate the discarded vertices. Since $Y\one=0$, the row sums of the retained block of $Y$ are the retained coordinates of $-Yu$. Hence
+\[
+ \|A_0\one-k\one\|_2\le L\sqrt{p-n}+2\sqrt n=o(n).
+\]
+\end{proof}
+
+\begin{lemma}[Degree repair]\label{lem:repair}
+Assume $nk$ is even and $k/n\to\rho\in(0,1)$. Suppose $A_0$ is a simple graph with $\|A_0-\omega J_n\|_{\op}=O(\sqrt n)$ and $H=\sum_i h_i^2=o(n^2)$, where $h_i=|\deg_{A_0}(i)-k|$. For all sufficiently large $n$ there is a simple $k$-regular graph $A$ with $\|A-A_0\|_{\op}=o(\sqrt n)$.
+\end{lemma}
+
+\begin{proof}
+At vertex $i$ issue $h_i$ requests, with sign $+$ for a deficit and $-$ for a surplus. The sum of the requests is even by the degree-sum formula and the parity assumption. Pair the requests arbitrarily. There are
+$M=\tfrac12\sum_i h_i\le\tfrac12\sqrt{nH}=o(n^{3/2})$ pairs and $\max_i h_i=o(n)$. We may assume $M>0$.
+
+For a pair with endpoints $a,b$, toggle edges along an alternating path, adding a missing edge for a plus and deleting an existing edge for a minus. For equal signs take three steps with the requested sign at both ends. If $a=b$ this is a triangle and the degree changes by two. For opposite signs take four steps. All internal vertices must be distinct from one another and from the endpoints. Each internal vertex then gains and loses one edge.
+
+Count the uses of each vertex as an internal vertex. Also, whenever an internal vertex is next to endpoint $i$ on the path, charge it load $h_i$. Before each step exclude from internal use the two endpoints, vertices that have already appeared internally at least $B$ times, and vertices of load at least $\sqrt H$, where
+\[
+ B=1+\left\lceil\sqrt{M/\sqrt n}\right\rceil.
+\]
+There are at most $3M$ internal appearances and at most $\sum_i h_i^2=H$ units of load in total. Since $B=o(\sqrt n)$ and $M/B=o(n)$, at most $2+3M/B+\sqrt H=o(n)$ vertices are excluded at any step.
+
+Each degree stays between its original and target values. Thus every vertex has a linear number of available neighbors and nonneighbors, uniformly over all steps. For disjoint sets $U,V$ of linear size the number of current edges between them is
+\[
+ \omega|U||V|+O(\sqrt{n|U||V|})+O(M).
+\]
+Indeed apply the initial norm estimate to the indicators and count at most $4M$ previous toggles. The estimate also holds for missing edges with $1-\omega$ in place of $\omega$. In particular both types occur between every such pair of sets, even when the sets depend on previous choices.
+
+Choose disjoint linear-sized sets $U,V$ of possible first and last internal vertices satisfying the two endpoint requirements. These can be chosen successively with a sufficiently small size, leaving room for a disjoint linear-sized set $W$ of eligible vertices. For equal signs, a pair of the required opposite type between $U$ and $V$ completes the switch. For opposite signs, all but $o(n)$ vertices in $W$ have a partner of the required type in $U$, since a linear-sized exceptional set would contradict the cross-count estimate. Likewise for the other type in $V$. A common good vertex completes the four steps. This serves every pair.
+
+To bound the cost write $A-A_0=X+X^\top+Z$. For each toggle incident with an endpoint, put its sign into $X$ in the direction from the endpoint to the internal vertex. Record the other toggles symmetrically in $Z$, accumulating signed entries throughout. Row $i$ of $X$ has absolute sum at most $h_i$. Each column has final weighted load at most $\sqrt H+\max_i h_i$, since the first and last internal vertices are distinct. Thus for every vector $v$,
+\[
+ \|Xv\|_2^2\le\sum_{i,j}h_i|X_{ij}|\,|v_j|^2
+ \le(\sqrt H+\max_i h_i)\|v\|_2^2 .
+\]
+This gives $\|X\|_{\op}=o(\sqrt n)$. The symmetric matrix $Z$ has absolute row sums at most $2B=o(\sqrt n)$, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{thm:regular}]
+Lemmas~\ref{lem:prelim} and~\ref{lem:repair} give the upper bound. Removing the constant direction leaves eigenvalues $\lambda_2,\ldots,\lambda_n$ with multiplicity, including any remaining copies of $k$. Since $\operatorname{tr} A^2=nk$, their squared sum is $k(n-k)$. Hence
+\[
+ \lambda_*(A)\ge\sqrt{\frac{k(n-k)}{n-1}},\qquad
+ \frac{k(n-k)}{\lambda_*(A)}\le\sum_{i=2}^n|\lambda_i|
+ \le\sqrt{(n-1)k(n-k)} .
+\]
+These bounds give both limits, since $k=O(n)$.
+\end{proof}
+
+\section{Graph energy under an edge budget}\label{sec:energy}
+
+Nikiforov \cite[Conjecture~5]{nikiforov} asks for an $n$-vertex graph with at most $cn^2/2$ edges and energy at least $(1-\eps)\sqrt{c(1-c)}\,n^{3/2}$ for every fixed $0<c\le1/2$, every $\eps>0$ and all sufficiently large $n$. Xu \cite[Corollary~3 and Section~1.3]{xu2026} gives this conclusion and results for prescribed edge counts. We record the consequence of the circulant construction.
+
+\begin{corollary}\label{cor:energy}
+For $0<c\le1/2$ there is a sequence of simple graphs $G_n$ on $n$ vertices such that, eventually, $G_n$ is $2\lfloor cn/2\rfloor$-regular and $|E(G_n)|\le cn^2/2$, and
+\[
+ \frac{\mathcal E(G_n)}{\sqrt{c(1-c)}\,n^{3/2}}\longrightarrow 1 .
+\]
+\end{corollary}
+\begin{proof}
+Set $k=2\lfloor cn/2\rfloor$ in Corollary~\ref{thm:regular}. The degree is even, $nk/2\le cn^2/2$ and $k/n\to c$.
+\end{proof}
+At $c=1/6$ the leading constant is $\sqrt{5}/6$, as in Question~14 of \cite{nikiforov}. All limits here fix an interior density. The estimates give no relative error uniform up to the two endpoints.

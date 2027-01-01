@@ -68,7 +68,9 @@ def main():
         if p["name"] == "mathlib":
             print("Mathlib",p["inputRev"],rev,flush=True)
     names = [n for path in files for n in declarations(path)]
-    core = ["flat_spectra","prime_theorem","graph_energy_sequence","graph_energy","one_sixth",
+    core = ['prime_cyclic_sets', 'primeFourier', 'matching_exact', 'harmonic_frames', 'turan_linear_asymptotic', 'turan_linear_witnesses', 'welch_bound', 'power_lower', 'FourierSet.trace_le',
+            "cyclic_min_asymptotic","FourierSet.attained","welch_coherence","turan_lower","turan_attained",
+            "flat_spectra","prime_theorem","graph_energy_sequence","graph_energy","one_sixth",
             "matchingInput","matching_strict","Gauss.high_order_equidistribution","gaussInput_of_rojasLeon","fractional_kernel",
             "fractional_theorem","signingInput","preliminary_theorem","pathInput",
             "half_regular","half_regular_budget","regular_from_preliminary",
@@ -91,7 +93,8 @@ def main():
     commands = [contracts.read_text()]
     commands += ["#check FlatSpectrum."+x for x in core]
     commands += ["#print FlatSpectrum."+x for x in
-                 ("RojasLeon","Gauss.IndependentAt","Gauss.admissible","Gauss.point",
+                 ('FourierSet', 'PrimeFourier', 'cyclicMin', 'traceScale', 'rootPhase', 'harmonicFrame', 'IsHarmonicFrame', 'frameCoherence', 'welchNumber', 'turan',
+                  "RojasLeon","Gauss.IndependentAt","Gauss.admissible","Gauss.point",
                   "Gauss.haarMean","Gauss.sample","Gauss.phases","energy","lambdaStar","center","spectralNorm","scale",
                   "Circulant.IsCirculant","RegularConclusion","EnergyBudget",
                   "PreliminaryInput","PathInput","MatchingInput","GaussInput","SigningInput")]

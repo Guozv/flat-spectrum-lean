@@ -17,7 +17,7 @@ variable-characteristic theorem of Rojas-León. The independence test is
 coefficientwise on characters over finite extensions. We prove it by
 constructing exact-order witnesses over explicit finite fields. We also
 bound the exceptional small-order characters and pass from weak convergence
-to the concrete field and simultaneous inequalities required by §3.
+to the concrete field and simultaneous inequalities required by §4.
 -/
 
 @[expose] public section
@@ -275,7 +275,7 @@ theorem simultaneous (h : RojasLeon) (hd : 0 < d) {e : Fin d → ℕ}
 
 end Gauss
 
-/-- §3. Extend the prescribed positive-frequency targets to a whole
+/-- §4. Extend the prescribed positive-frequency targets to a whole
 even-frequency box, negating them to undo the sign convention of the
 equidistribution theorem. We use one extra coordinate so even the empty
 box is covered by a positive-dimensional statement. -/

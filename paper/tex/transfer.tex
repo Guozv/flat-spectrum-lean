@@ -1,144 +1,147 @@
 \section{Matching Fourier magnitudes at different biases}\label{sec:match}
 
-Write $\mathbb T=\mathbb R/\mathbb Z$, $e(t)=\exp(2\pi i t)$ and use probability Haar measure on each torus. For a real function $U$ on $\mathbb T$, write $\widehat U(a)=\int U(t)e(-at)\,dt$. Set
-\[
- \sigma=\sqrt{\rho(1-\rho)},\qquad
- A=\rho/\sigma,\qquad B=(1-\rho)/\sigma,\qquad 0<\rho<1 .
-\]
-The endpoints $-A,B$ are the two values of a centered Bernoulli variable of variance one. We want an input close to these values and an output bounded in absolute value by almost one. The crucial step is to arrange that the two functions differ almost only by Fourier phases.
+We first allow a small sum of errors in the coefficient magnitudes. This particular choice of norm lets us impose exact equality at the end without losing the pointwise bounds. The main step is to arrange a common frequency for each pair of input coefficients, with enough space to spread their masses in a matched way.
 
-\begin{lemma}[Matching magnitudes]\label{lem:match}
-For every $0<\epsilon<1/4$ there are real trigonometric polynomials $f,g$ on $\mathbb T$, both of mean zero, such that
-\begin{align}
- -(1+\epsilon)A\le f\le(1+\epsilon)B,\qquad
- &\|g\|_\infty\le1+\epsilon,\qquad \|f\|_2^2\ge1-\epsilon,\label{eq:range}\\
- &\sum_{j\in\mathbb Z}
- \big|\,|\widehat f(j)|-|\widehat g(j)|\,\big|<\epsilon .\label{eq:l1}
-\end{align}
-\end{lemma}
-
-We prove the lemma in three steps. First we put one of the polynomials on a torus of higher dimension so that its nonzero frequencies have no common integer factor within each vector. This prevents products of frequencies from colliding. We then redistribute coefficients by quadratic phases on intervals whose lengths equal the Fourier energies of the other polynomial. Finally we return to one dimension.
-
-\subsection{Primitive frequencies}
-
-Call a nonzero integer vector primitive if the greatest common divisor of its coordinates is one. Fix a small $\delta>0$. Choose a real trigonometric polynomial $U$ of mean zero and norm $\|U\|_2=1$ with range in $[-(1+\delta)A,(1+\delta)B]$. For instance take a sufficiently high Fej\'er mean of $(\mathbf 1_{[0,\rho)}-\rho)/\sigma$ and normalize in $L^2$. Positivity of the kernel preserves the range before normalization, and the norms tend to one.
-
-We claim that, in some dimension $m$, there is a real trigonometric polynomial $V$ of mean zero with $\|V\|_2=1$, $\|V\|_\infty\le1+\delta$ and every frequency in its support primitive. Start with a Fej\'er mean $W$ of a balanced sign function on the circle, of degree $H$, with mean zero, $\|W\|_\infty\le1$ and $\|W\|_2$ arbitrarily close to one. Introduce variables $x_j$ for $2\le j\le H$ besides $x_1$. For each such $j$ choose a smooth $1/j$-periodic cutoff $\chi_j\in[0,1]$ that vanishes near every multiple of $1/j$ and equals one outside slightly larger neighborhoods. On $[0,1)^H$ put
-\[
- V_0(x)=\left(\prod_{j=2}^H\chi_j(x_j)\right)
- W\left(x_1+\sum_{j=2}^H\frac{\lfloor j x_j\rfloor}{j^2}\right).
-\]
-The cutoffs make $V_0$ smooth on the torus. Integrating in $x_1$ gives zero mean and
-$\|V_0\|_2^2=\|W\|_2^2\prod_j\|\chi_j\|_2^2$, arbitrarily close to one since $H$ is fixed before choosing the cutoffs.
-
-For the term of first-coordinate frequency $h$ with $|h|=j\ge2$, translation by $1/j$ in coordinate $x_j$ multiplies the term by $e(\operatorname{sgn}(h)/j)$, including across the wrap at one. Thus the $j$th entry of any frequency vector of that term is congruent to $\operatorname{sgn}(h)$ modulo $j$. Together with the first entry $h$ this forces primitivity. The frequencies $h=\pm1$ are already primitive. Taking a product Fej\'er mean preserves the support condition, and normalizing proves the claim with $m=H$.
-
-\subsection{A uniform estimate for a quadratic phase}
-
-Choose a real $\chi\in C_c^\infty(0,1)$ with $0\le\chi\le1$ and $\int\chi^2>1-\delta$. For $R\in\mathbb R$ with $|R|\ge1$, the following estimate holds uniformly for real $v$.
-\begin{equation}\label{eq:chirp}
- \int_{\mathbb R}\chi(x)e\big(R(x-v)^2/2\big)\,dx
- =\frac{e(\operatorname{sgn}(R)/8)}{\sqrt{|R|}}\chi(v)
- +O_\chi(|R|^{-3/2}).
+\subsection{Two initial polynomials}
+Fix $0<\eta<1/4$. We need real trigonometric polynomials $U$ on $\TT$ and $V$ on $\TT^m$ for some $m$, both of mean zero and $L^2$ norm one, with
+\begin{equation}\label{eq:initial}
+ -(1+\eta)A\le U\le(1+\eta)B,\qquad \|V\|_\infty\le1+\eta .
 \end{equation}
-Indeed, the Fourier transform of the quadratic phase gives the same leading factor times
-$\int\widehat\chi(\xi)e(v\xi)e(-\xi^2/(2R))\,d\xi$.
-One may first multiply the quadratic phase by $\exp(-\pi t(x-v)^2)$ with $t>0$, use the Gaussian integral and let $t\downarrow0$. On the Fourier side the integrand is bounded by $|R|^{-1/2}|\widehat\chi(\xi)|$ before extracting the factor. The error follows from $|e(u)-1|\le2\pi|u|$ and $\int \xi^2|\widehat\chi(\xi)|\,d\xi<\infty$.
+We also require every frequency of $V$ with nonzero coefficient to be primitive, meaning that the greatest common divisor of its coordinates is one.
 
-\subsection{Exchanging two sets of Fourier energies}
+Take a Fej\'er mean of $(\one_{[0,\rho)}-\rho)/\sigma$. Positivity and normalization of the Fej\'er kernel preserve the range $[-A,B]$ and the zero mean. Convergence in $L^2$ lets us normalize a sufficiently high mean to get $U$ as in \eqref{eq:initial}.
 
-Write the positive frequencies of $U$ as $a\in\mathcal A$, with coefficients $u_a$, and choose one representative $b$ from each pair of opposite frequencies of $V$, with coefficient $v_b$, forming $\mathcal B$. Each $b$ may be taken with positive first entry. The opposite coefficients are the complex conjugates. Parseval gives two partitions of the unit interval, up to endpoints,
+For $V$ use the recursion of \cite[proof of Proposition~4.1, Eqs.~(19)--(20)]{Asymptotically2026}. Starting at $P_0=0$, introduce one new coordinate at a time and put
+\[
+ P_{j+1}(y,t)=P_j(y)+\tfrac12(1-P_j(y)^2)\cos(2\pi t).
+\]
+For $|u|\le1$ we have $(1-u^2)/2\le1-|u|$, so $|P_j|\le1$ by induction. Integration in $t$ preserves the mean. Every inherited frequency acquires a final zero, and every new frequency ends in $1$ or $-1$. Hence all frequencies in the support are primitive. With $E_j=\int P_j^2$, we get
+\[
+ E_{j+1}=E_j+\tfrac18\int(1-P_j^2)^2
+ \ \ge\ E_j+\tfrac18(1-E_j)^2.
+\]
+Thus $E_j\uparrow1$. Taking $V=P_m/\sqrt{E_m}$ for large enough $m$ proves \eqref{eq:initial}.
+
+\subsection{A quadratic integral}
+Choose a real $\chi\in C_c^\infty(0,1)$ with $0\le\chi\le1$ and $\int\chi^2>1-\eta$. We use the following uniform estimate, in the form of \cite[Lemma~4.2]{Asymptotically2026}. For real $v$ and $|R|\ge1$,
+\begin{equation}\label{eq:chirp}
+ \int_{\RR}\chi(x)e\big(R(x-v)^2/2\big)\,dx
+ =\frac{e(\operatorname{sgn}(R)/8)}{\sqrt{|R|}}\chi(v)
+   +O_\chi(|R|^{-3/2}).
+\end{equation}
+For completeness, put $\widehat\chi(\xi)=\int_{\RR}\chi(x)e(-x\xi)\,dx$. Fourier inversion for the quadratic phase gives the factor $e(\operatorname{sgn}(R)/8)/\sqrt{|R|}$ times
+\[
+ \int_{\RR}\widehat\chi(\xi)e(v\xi)e(-\xi^2/(2R))\,d\xi ,
+\]
+as in \cite[Eq.~(2.2)]{BombieriBourgain2009}. One may first insert $\exp(-\pi s(x-v)^2)$ with $s>0$ and use the Gaussian integral. As $s\downarrow0$, the integrand on the Fourier side is dominated by $|R|^{-1/2}|\widehat\chi(\xi)|$ before the factor is extracted. Replacing the last exponential by one costs at most $\pi|R|^{-1}\int \xi^2|\widehat\chi(\xi)|\,d\xi$ inside the integral. This proves uniformity in $v$.
+
+\subsection{Exchanging the two energy partitions}
+Let $\mathcal A$ be the positive frequencies of $U$ with nonzero coefficients $u_a$. Choose one representative $b$ with coefficient $v_b$ from each pair of opposite frequencies of $V$, forming $\mathcal B$. Choose a vector $\xi\in\RR^m$ off the finitely many hyperplanes $b\cdot\xi=0$. Reverse representatives if needed so $\beta_b=b\cdot\xi>0$.
+
+Parseval gives two partitions of $[0,1)$ into half-open intervals, in any order within each partition,
 \[
  I_b=[t_b,t_b+L_b),\quad L_b=2|v_b|^2,\qquad
- J_a=[z_a,z_a+M_a),\quad M_a=2|u_a|^2 .
+ J_a=[s_a,s_a+M_a),\quad M_a=2|u_a|^2.
 \]
-Choose $\xi\in\mathbb R^m$ with $\beta_b=b\cdot\xi\ne0$ for all $b$. For $N>0$ define two smooth real functions on $\mathbb T\times\mathbb T^m$. On $I_b$ put $x=(t-t_b)/L_b$ and set
+The widths used to spread $U$ are determined by $V$, and conversely. For a positive parameter $N$ define real functions on $\TT\times\TT^m$ by
+\begin{align*}
+ F_N(t,y)&=\chi(x)U\big(b\cdot y+N\beta_b L_b x^2/2\big),
+   &&t\in I_b,\quad x=(t-t_b)/L_b,\\
+ G_N(t,y)&=\chi(x)V\big(a y+N a M_a x^2\xi/2\big),
+   &&t\in J_a,\quad x=(t-s_a)/M_a .
+\end{align*}
+The cutoff makes these functions smooth across the interval boundaries. Each map $y\mapsto b\cdot y$ or $y\mapsto ay$ sends Haar probability to Haar probability on the target torus. Thus both functions have zero mean in $y$ for every $t$, and
 \[
- F_N(t,y)=\chi(x)U\big(b\cdot y+N\beta_b L_b x^2/2\big).
+ \|F_N\|_2^2=\|G_N\|_2^2=\int_0^1\chi^2>1-\eta .
 \]
-On $J_a$ put $x=(t-z_a)/M_a$ and set
-\[
- G_N(t,y)=\chi(x)V\big(a y+N a M_a x^2\xi/2\big).
-\]
-Both functions have zero mean in $y$ for every $t$. Integer multiplication by $a$ and the map $y\mapsto b\cdot y$ preserve the corresponding uniform measures, so their squared norms are $\int\chi^2$. They satisfy the desired range bounds with $\delta$ in place of $\epsilon$.
+They inherit the range bounds \eqref{eq:initial}.
 
-All $y$-frequencies are of the form $\pm ab$. The greatest common divisor of the entries of $ab$ is $a$. Thus each positive choice $ab$ identifies a unique pair $(a,b)$ and cannot coincide with a negative one. At frequency $(k,ab)$ the coefficient of $F_N$ is
-\[
- u_a L_b e(-kt_b)\int\chi(x)e\big(L_b(Na\beta_b x^2/2-kx)\big)\,dx .
-\]
-The coefficient of $G_N$ has exactly the same formula with $(u_a,L_b,t_b)$ replaced by $(v_b,M_a,z_a)$. For $|k|\le C N$, completing the square and using \eqref{eq:chirp} shows that the first coefficient has magnitude
-\[
- |u_a|\sqrt{\frac{L_b}{N|a\beta_b|}}\,
- \chi\left(\frac{k}{Na\beta_b}\right)+O(N^{-3/2}).
-\]
-The other has the same leading magnitude because
-$|u_a|\sqrt{L_b}=|v_b|\sqrt{M_a}$. The error is uniform in $k$ for the fixed finite data. Choose $C>2\max_{a,b}|a\beta_b|+1$. For $|k|>CN$, the derivative of the phase divided by $|k|$ is bounded away from zero on the support of $\chi$ for each interval. Two integrations by parts give $O(|k|^{-2})$ for each coefficient. Summing the two bounds over $k$, the finite set of pairs and their conjugates gives
-\[
- \sum_{\nu\in\mathbb Z^{1+m}}
- \big|\,|\widehat F_N(\nu)|-|\widehat G_N(\nu)|\,\big|
- =O(N^{-1/2}).
-\]
+The possible $y$-frequencies on both sides are $\pm ab$. Primitivity recovers $a$ as the greatest common divisor of the coordinates of $ab$, and the sign of the scalar product with $\xi$ distinguishes $ab$ from $-ab$. Each positive choice therefore determines just one pair $(a,b)$.
 
-\begin{proof}[Conclusion of Lemma~\ref{lem:match}]
-Choose $\delta$ sufficiently small relative to $\epsilon,\rho$, then $N$ sufficiently large. Truncate both smooth functions on the same symmetric frequency box. Their absolutely summable Fourier tails can be made arbitrarily small, controlling the uniform and $L^2$ errors. The sum of magnitude differences cannot increase. On the resulting finite joint support, including zero, take an integer vector $v$ for which $\nu\mapsto \nu\cdot v$ is injective. For example take successive powers of a sufficiently large integer. Restrict both polynomials to the circle $x\mapsto xv$. This preserves their coefficients up to relabeling, preserves the mean and $L^2$ norms, and cannot enlarge their ranges. This proves \eqref{eq:range}--\eqref{eq:l1}.
+At the frequency $(\ell,ab)$ the coefficient of $F_N$ equals
+\[
+ u_aL_b e(-\ell t_b)\int_{\RR}\chi(x)e\big(L_b(Na\beta_bx^2/2-\ell x)\big)\,dx .
+\]
+The formula for $G_N$ replaces $(u_a,L_b,t_b)$ by $(v_b,M_a,s_a)$. In both integrals the stationary point is $\ell/(Na\beta_b)$. By \eqref{eq:chirp} the first magnitude equals
+\[
+ |u_a|\sqrt{\frac{L_b}{Na\beta_b}}\,
+ \chi\left(\frac{\ell}{Na\beta_b}\right)+O(N^{-3/2}).
+\]
+The second has the same leading term because
+\begin{equation}\label{eq:balance}
+ |u_a|\sqrt{L_b}=\sqrt{2}|u_a v_b|=|v_b|\sqrt{M_a}.
+\end{equation}
+
+All data except $N$ and $\ell$ are now fixed. For $|\ell|\le CN$ with $C>2\max_{a,b}a\beta_b+1$, the sum of the errors for one pair is $O(N^{-1/2})$. For $|\ell|>CN$ the derivative of the phase after division by $|\ell|$ stays away from zero on the support, with bounded higher derivatives. Two integrations by parts give $O(|\ell|^{-2})$ for each coefficient. Summation over this tail, all pairs and their conjugates gives
+\begin{equation}\label{eq:exchange}
+ \sum_{\nu\in\ZZ^{1+m}}\bigl||\widehat F_N(\nu)|-|\widehat G_N(\nu)|\bigr|
+     =O(N^{-1/2}).
+\end{equation}
+
+\subsection{Restriction and exact equality}
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+Set $\delta=\eps/2$. First choose $0<\eta<\delta$, then $N$ so large that the left side of \eqref{eq:exchange} is less than $\delta$. Truncate both expansions on the same symmetric box. The sum of magnitude errors can only decrease. Smoothness gives absolutely summable tails, so the box may be chosen to keep the first squared norm at least $1-\delta$ and to preserve the bounds \eqref{eq:initial} with $\delta$ in place of $\eta$. Here $A,B>0$ are fixed.
+
+Choose $w\in\ZZ^{1+m}$ such that $\nu\mapsto\nu\cdot w$ is injective on the box, including zero. Successive powers of an integer larger than twice the maximal coordinate magnitude suffice, by considering the last nonzero coordinate of each difference. Restriction along $t\mapsto tw$ preserves all coefficients up to relabelling, hence the zero means and the $L^2$ norms. The ranges can only shrink. Write the two restricted polynomials as $f,g_0$.
+
+For $j>0$ give $\widehat g(j)$ modulus $|\widehat f(j)|$ and the phase of $\widehat g_0(j)$, using phase $1$ when $\widehat g_0(j)=0$. Complete by conjugation and put $\widehat g(0)=0$. Then
+\[
+ \|g-g_0\|_\infty
+ \le\sum_{j\in\ZZ}|\widehat g(j)-\widehat g_0(j)|
+ =\sum_{j\in\ZZ}\bigl||\widehat f(j)|-|\widehat g_0(j)|\bigr|<\delta .
+\]
+This proves \eqref{eq:range}, and exact equality of the coefficient magnitudes gives \eqref{eq:same} by Parseval.
 \end{proof}
 
-\section{Transferring the phases to a prime cyclic group}\label{sec:transfer}
+\section{Transferring phases to a prime cyclic group}\label{sec:transfer}
 
-We use a result on Gauss sums. For an odd prime $Q$, put
-$\psi(t)=e(t/Q)$ on $\mathbb F_Q$, and for a nontrivial multiplicative character $\omega$ put
+For a nontrivial multiplicative character $\omega$ of $\FF_p^\times$ put
 \[
- \Gamma_Q(\omega)=Q^{-1/2}\sum_{t\ne0}\omega(t)\psi(t).
+ \Gauss_p(\omega)=p^{-1/2}\sum_{t\ne0}\omega(t)\psi_p(t).
 \]
-This has modulus one. The sign convention in \cite{rojas} is the negative of this one, which just translates the phase torus.
+Its modulus is one. We use the positive sign for this sum.
 
-\begin{lemma}[Specialization of Rojas-Le\'on]\label{lem:gauss}
-For fixed positive integer $D$, as $Q$ tends to infinity through primes, the vectors
-\[
- \big(\Gamma_Q(\chi^{2j})\big)_{1\le j\le D}
-\]
-become equidistributed on the product of $D$ unit circles as $\chi$ ranges over characters of order greater than $4D$.
+\begin{lemma}[Joint phases]\label{lem:gauss}
+For fixed $D\ge1$, as $p$ tends to infinity through the primes, the vectors
+$(\Gauss_p(\chi^{2j}))_{1\le j\le D}$, with $\chi$ ranging over all characters of order greater than $4D$, become equidistributed for Haar probability on the product of $D$ unit circles.
 \end{lemma}
+
 \begin{proof}
-Apply Theorem~4 in the author's version of \cite{rojas}, Section~5, with one character variable, trivial twists, all evaluation points equal to one, and fixed exponents $2,4,\ldots,2D$. For $Q>2D$ all these exponents are prime to the characteristic. The independence hypothesis of Theorem~1 there amounts to independence of the formal sums of characters of order dividing $2j$ in the direct limit over finite extensions. In increasing order each sum contains a character of exact order $2j$ absent from all earlier sums. Such a character exists since $Q$ is prime to $2j$. This is the triangular argument of Corollary~2 in that paper. Theorem~4 allows the characteristic to vary. Excluding all characters of order at most $4D$ removes only $O_D(1)$ characters and has no effect on the limit.
+Use Theorem~4 of the author's version of \cite{rojas} with one variable character, trivial twists, evaluation points $1$ and exponents $2,4,\ldots,2D$. This theorem allows the characteristic to vary. The exponents are fixed and coprime to $p$ once $p>2D$.
+
+The independence condition of Theorem~1 there asks for linear independence over $\mathbb Q$ of the formal sums $\sum_{\theta^{2j}=1}[\theta]$ in the character group limit over finite extensions. Norm pullback preserves the orders of characters. A character of exact order $2j$ exists over a finite extension because $2j$ divides $p^r-1$ for some $r$. It occurs in the $j$th sum and no earlier one. This is the triangular argument in the proof of Corollary~2 of \cite{rojas}.
+
+The original sample excludes the characters for which some $\chi^{2j}$ is trivial. At most $\sum_{h=1}^{4D}h$ characters have order at most $4D$ since the character group is cyclic. Removing them changes averages of a fixed bounded test function by $O_D(1/p)$ times its supremum norm. The negative sign in the definition of the Gauss sum in \cite{rojas} translates the torus by $(-1,\ldots,-1)$, preserving Haar measure.
 \end{proof}
 
-\begin{theorem}[Fractional circulants]\label{thm:seed}
-For each fixed $0<\rho<1$ there are even functions $h_Q:\mathbb F_Q\to[0,1]$ for all sufficiently large primes $Q$ with
+\begin{proposition}[Fractional kernel]\label{thm:seed}
+For each fixed $0<\rho<1$ there are even functions $h_p:\FF_p\to[0,1]$ for all sufficiently large primes $p$ such that
 \begin{align}
- \sum_t h_Q(t)&=\rho Q,\qquad
- \sum_t h_Q(t)(1-h_Q(t))=o(Q),\label{eq:frac}\\
- \max_{\lambda\ne0}\left|\sum_t h_Q(t)\psi(\lambda t)\right|
- &\le(1+o(1))\sigma\sqrt Q.\label{eq:cap}
+ \sum_t h_p(t)&=\rho p,\qquad \sum_t h_p(t)(1-h_p(t))=o(p),\label{eq:frac}\\
+ \max_{a\ne0}\left|\sum_t h_p(t)\psi_p(at)\right|&\le(1+o(1))\sigma\sqrt p .\label{eq:cap}
 \end{align}
-Consequently the matrix $B_{ij}=h_Q(i-j)$ has all row and column sums $\rho Q$, every row and column has total Bernoulli variance $o(Q)$, and $\|B-\rho J\|_{\rm op}\le(1+o(1))\sigma\sqrt Q$ for the all-ones matrix $J$.
-\end{theorem}
-\begin{proof}
-Fix $0<\epsilon<1/4$ and use Lemma~\ref{lem:match}. Write $f_j,g_j$ for the coefficients of $f,g$ of degrees at most $D$. For each $j>0$ choose a unit scalar $\zeta_j$ with
-$|\zeta_j f_j-g_j|=\big||f_j|-|g_j|\big|$ and take conjugate phases at negative indices. Lemma~\ref{lem:gauss} gives, for every sufficiently large prime $Q$, a character of order greater than $4D$ whose phases approximate this finite target closely enough that
-\[
- \sum_{0<|j|\le D}|f_j\Gamma_Q(\chi^{2j})-g_j|<2\epsilon .
-\]
-Indeed, the prescribed product neighborhood has positive Haar measure, and $\chi^{2j}(-1)=1$ gives conjugate Gauss sums for opposite indices.
+\end{proposition}
 
-For $t\ne0$ write $e(x_t)=\chi^2(t)$ and set $U_Q(t)=f(x_t)$. Put $U_Q(0)=0$. This function is even. Orthogonality and the order condition give
+\begin{proof}
+Fix $0<\eps<1/4$. Write $f_j,g_j$ for the Fourier coefficients in Theorem~\ref{thm:exact}, supported in $[-D,D]$. For positive $j\le D$ take $\zeta_j$ on the unit circle with $f_j\zeta_j=g_j$, allowing any phase when both vanish. Put $\zeta_{-j}=\overline{\zeta_j}$. By Lemma~\ref{lem:gauss}, at every sufficiently large prime there is a character of order greater than $4D$ with
 \[
- \sum_t U_Q(t)=0,\qquad
- \sum_t U_Q(t)^2=(Q-1)\|f\|_2^2 .
+ \sum_{0<|j|\le D}|f_j\Gauss_p(\chi^{2j})-g_j|<\eps .
 \]
-For $\lambda\ne0$,
+Indeed the prescribed open neighborhood has positive Haar measure, and $\chi^{2j}(-1)=1$ gives conjugate Gauss sums for opposite powers.
+
+Write $e(x_t)=\chi^2(t)$ for $t\ne0$, put $U_p(t)=f(x_t)$ there and set $U_p(0)=0$. The function is even. Nonzero modes of $f$ and $f^2$ have index of absolute value at most $2D$, so the character order gives
 \[
- Q^{-1/2}\sum_t U_Q(t)\psi(\lambda t)
- =\sum_{0<|j|\le D} f_j\Gamma_Q(\chi^{2j})\chi^{-2j}(\lambda),
+ \sum_t U_p(t)=0,\qquad \sum_t U_p(t)^2=(p-1)\|f\|_2^2 .
 \]
-where only $0<|j|\le D$ occur. This is within $2\epsilon$ of $g(-x_\lambda)$, hence at most $1+3\epsilon$ in absolute value. Set
+For $a\ne0$, substitution gives
 \[
- h_Q(t)=\rho+\frac{\sigma}{1+\epsilon}U_Q(t).
+ p^{-1/2}\sum_t U_p(t)\psi_p(at)=
+ \sum_{0<|j|\le D} f_j\Gauss_p(\chi^{2j})\chi^{-2j}(a).
 \]
-The range condition ensures $0\le h_Q\le1$. Its mean is exactly $\rho$ and
+The right side is within $\eps$ of $g(-x_a)$ and thus has modulus at most $1+2\eps$. Let $h_p=\rho+\sigma U_p/(1+\eps)$. The range constraint puts $h_p$ in $[0,1]$, and the two moment identities give its exact mass and
 \[
- \frac1Q\sum_t h_Q(t)(1-h_Q(t))
- \le\sigma^2\left(1-\frac{(1-Q^{-1})(1-\epsilon)}{(1+\epsilon)^2}\right).
+ p^{-1}\sum_t h_p(t)(1-h_p(t))
+ \le \sigma^2\left(1-\frac{(1-p^{-1})(1-\eps)}{(1+\eps)^2}\right).
 \]
-For each fixed tolerance the construction works at every sufficiently large prime. Applying it on successive prime ranges with tolerances tending to zero proves the claim. Fourier diagonalization of circulant matrices gives the final assertion.
+The nonconstant Fourier sums have modulus at most $\sigma\sqrt p\,(1+2\eps)/(1+\eps)$. For a sequence $\eps_i\downarrow0$, choose strictly increasing thresholds tending to infinity above which these estimates hold for $\eps_i$. Use the largest available index at each prime. This proves both asymptotic bounds.
 \end{proof}

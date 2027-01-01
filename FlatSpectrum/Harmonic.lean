@@ -17,7 +17,7 @@ open scoped ComplexConjugate Classical
 namespace FlatSpectrum
 open Transfer
 
-/-- Lemma 2 in finite Laurent polynomial form. The two polynomials have
+/-- Approximate matching in finite Laurent polynomial form. The two polynomials have
 no constant coefficient and are indexed by a common symmetric support. -/
 def MatchingInput (ρ : ℝ) : Prop :=
   ∀ δ : ℝ, 0 < δ → δ < 1/4 →
@@ -31,7 +31,7 @@ def MatchingInput (ρ : ℝ) : Prop :=
         ‖∑ i, g i * z ^ (j i)‖ ≤ 1+δ
 
 /-- The consequence of the variable-characteristic equidistribution theorem
-needed in §3. No claim is made here to formalize that external theorem. -/
+needed in §4. No claim is made here to formalize that external theorem. -/
 def GaussInput : Prop :=
   ∀ (d D : ℕ) (j : Fin d → ℤ) (η : Fin d → ℂ),
     Function.Injective j → (∀ i, |j i| ≤ D) → (∀ i, ‖η i‖ = 1) →
@@ -100,7 +100,7 @@ theorem analytic_of_two_inputs {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1)
   have hh : (S+1)*τ = δ := mul_div_cancel₀ _ (by linarith : S+1 ≠ 0)
   linarith
 
-/-- §5, conditional on two analytic statements only. -/
+/-- Section 9, conditional on two analytic statements only. -/
 theorem energy_of_two_inputs {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1)
     (matching : MatchingInput ρ) (gauss : GaussInput) : EnergyBudget ρ :=
   budget_of_analytic hρ hρ' (analytic_of_two_inputs hρ hρ' matching gauss)

@@ -144,17 +144,15 @@ def normalizedError (ρ ε : ℝ) (q k : ℕ) :=
 def cap (C ρ ε : ℝ) (q k : ℕ) :=
   (amp ρ ε + 36 * C * Real.sqrt (Real.sqrt (normalizedError ρ ε q k))) * Real.sqrt q + 2
 
-/-- For a prime order and any even admissible degree, symmetric rounding
-preserves the circulant form. The signing hypothesis concerns only the
-cosine matrix of the additive phase. -/
-theorem graph_of_kernel {h : G → ℝ} {C : ℝ}
-    (hρ : 0 < ρ) (hρ' : ρ < 1) (hε : 0 ≤ ε) (hC : 0 ≤ C)
+/-- Record the rounded kernel before passing to a labelled simple graph. -/
+theorem binary_of_kernel {h : G → ℝ} {C : ℝ}
+    (hρ : 0 < ρ) (hρ' : ρ < 1) (hC : 0 ≤ C)
     (hq : Fintype.card G = q) (hprime : q.Prime) (hq' : 2 < q)
     (hp : AdditivePhase ψ) (hh : FractionalKernel ψ ρ ε h)
     (hk : k < q) (hke : Even k)
     (hs : Signing (rows ψ) (fun j => C * Real.sqrt (j * Real.log (16 * orderR G / j)))) :
-    ∃ H : SimpleGraph (Fin q), IsCirculant H ∧ H.IsRegularOfDegree k ∧
-      lambdaStar H k ≤ cap C ρ ε q k := by
+    ∃ b : G → ℝ, (∀ x, b x = 0 ∨ b x = 1) ∧ (∀ x, b (-x) = b x) ∧
+      b 0 = 0 ∧ (∑ x, b x = k) ∧ ∀ l : G, l ≠ 0 → ‖fourier ψ b l‖ ≤ cap C ρ ε q k := by
   let : Fact q.Prime := ⟨hprime⟩
   let : CharP G q := charP_of_card_eq_prime hq
   have h₂ : (2 : G) ≠ 0 := by
@@ -178,9 +176,7 @@ theorem graph_of_kernel {h : G → ℝ} {C : ℝ}
           rw [sub_div, mul_div_cancel_right₀ _ hqp.ne']
         rw [← he, abs_div, abs_of_pos hqp]]
     exact add_le_add (mul_le_mul_of_nonneg_left hm' (by norm_num)) le_rfl
-  have hz : 0 ≤ amp ρ ε := mul_nonneg (div_nonneg (by linarith) (by linarith))
-    (Real.sqrt_nonneg _)
-  refine graph_of_binary hp hq hprime hb hbe hbz hbm (by unfold cap; positivity) ?_
+  refine ⟨b,hb,hbe,hbz,hbm,?_⟩
   intro l hl
   have h₁ := hdiff l
   have h₂' := hh.spectrum l hl
@@ -189,5 +185,22 @@ theorem graph_of_kernel {h : G → ℝ} {C : ℝ}
   refine (add_le_add (h₁.trans (cost_le hC hqp hV hU)) ((hf l hl).trans h₂')).trans_eq ?_
   unfold cap amp sigma scale
   ring
+
+/-- For a prime order and any even admissible degree, symmetric rounding
+preserves the circulant form. The signing hypothesis concerns only the
+cosine matrix of the additive phase. -/
+theorem graph_of_kernel {h : G → ℝ} {C : ℝ}
+    (hρ : 0 < ρ) (hρ' : ρ < 1) (hε : 0 ≤ ε) (hC : 0 ≤ C)
+    (hq : Fintype.card G = q) (hprime : q.Prime) (hq' : 2 < q)
+    (hp : AdditivePhase ψ) (hh : FractionalKernel ψ ρ ε h)
+    (hk : k < q) (hke : Even k)
+    (hs : Signing (rows ψ) (fun j => C * Real.sqrt (j * Real.log (16 * orderR G / j)))) :
+    ∃ H : SimpleGraph (Fin q), IsCirculant H ∧ H.IsRegularOfDegree k ∧
+      lambdaStar H k ≤ cap C ρ ε q k := by
+  obtain ⟨b,hb,hbe,hbz,hbm,hb'⟩ :=
+    binary_of_kernel hρ hρ' hC hq hprime hq' hp hh hk hke hs
+  have hz : 0 ≤ amp ρ ε := mul_nonneg (div_nonneg (by linarith) (by linarith))
+    (Real.sqrt_nonneg _)
+  exact graph_of_binary hp hq hprime hb hbe hbz hbm (by unfold cap; positivity) hb'
 
 end FlatSpectrum.Circulant

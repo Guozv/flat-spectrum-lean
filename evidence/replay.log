@@ -1,7 +1,9 @@
 replaying FlatSpectrum.CirculantGraph
 replaying FlatSpectrum.Switch
+replaying FlatSpectrum.CyclicMinimum
 replaying FlatSpectrum.Primes
 replaying FlatSpectrum.PathsLoop
+replaying FlatSpectrum.Gram
 replaying FlatSpectrum.Dual
 replaying FlatSpectrum.Equidistribution
 replaying FlatSpectrum.RealRounding
@@ -10,7 +12,10 @@ replaying FlatSpectrum.Exchange
 replaying FlatSpectrum.CirculantPairs
 replaying FlatSpectrum.ChirpCoefficients
 replaying FlatSpectrum.Recenter
+replaying FlatSpectrum.Exact
+replaying FlatSpectrum.PrimeFourier
 replaying FlatSpectrum.Conclusion
+replaying FlatSpectrum.FourierSets
 replaying FlatSpectrum.Paths
 replaying FlatSpectrum.FractionalBase
 replaying FlatSpectrum.Quadratic
@@ -32,6 +37,7 @@ replaying FlatSpectrum.Bases
 replaying FlatSpectrum.Transfer
 replaying FlatSpectrum.Graph
 replaying FlatSpectrum.PrimeBase
+replaying FlatSpectrum.Welch
 replaying FlatSpectrum.CirculantAsymptotics
 replaying FlatSpectrum.Repair
 replaying FlatSpectrum.Upper
@@ -47,6 +53,7 @@ replaying FlatSpectrum.Examples
 replaying FlatSpectrum.SigningBase
 replaying FlatSpectrum.Trim
 replaying FlatSpectrum.Packing
+replaying FlatSpectrum.Turan
 replaying FlatSpectrum.Results
 replaying FlatSpectrum.Half
 replaying FlatSpectrum.ChirpWindow

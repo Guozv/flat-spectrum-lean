@@ -14,7 +14,7 @@ public import Mathlib.Tactic.Positivity
 
 The signing estimate for every restricted set of columns is an explicit
 hypothesis. This file treats the deterministic finite rounding steps in
-Section 6. It does not prove the partial coloring theorem.
+Section 5. It does not prove the partial coloring theorem.
 -/
 @[expose] public section
 noncomputable section

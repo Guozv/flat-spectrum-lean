@@ -10,7 +10,7 @@ open Filter Topology
 open scoped Classical
 namespace FlatSpectrum
 
-/-- Theorem 1, with both construction inputs explicit.
+/-- The regular graph application, with both construction inputs explicit.
 No graph or spectral lower bound is supplied by the caller for a given k. -/
 theorem regular_reduction {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1)
     (pre : PreliminaryInput ρ) (paths : PathInput ρ)

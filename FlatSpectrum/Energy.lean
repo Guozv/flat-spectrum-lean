@@ -5,7 +5,7 @@ public import FlatSpectrum.Trim
 public import FlatSpectrum.Compress
 public import FlatSpectrum.Transfer
 
-/-! Short route to §5. Use a slightly larger fractional circulant, compress
+/-! Short route to the energy bound. Use a slightly larger fractional circulant, compress
 to n vertices, threshold, and delete edges. The trace dual inequality is
 applied directly to the resulting simple graph, with no degree repair. -/
 

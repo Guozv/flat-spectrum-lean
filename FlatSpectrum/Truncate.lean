@@ -52,7 +52,7 @@ theorem real_section (w : I → M → ℤ) (a : I → ℂ) (opp : I → I)
   rw [ha,hw,map_mul,map_zpow₀, ← Complex.inv_eq_conj hz]
   simp [dot]
 
-/-- A finite symmetric family with the exact inequalities needed for §3. -/
+/-- A finite symmetric family with the exact inequalities needed for §4. -/
 def FinitePair (ρ δ : ℝ) : Prop :=
   ∃ (d D : ℕ) (j : Fin d → ℤ) (f g : Fin d → ℂ) (opp : Fin d → Fin d),
     Function.Injective j ∧ (∀ i, j i ≠ 0) ∧ (∀ i, |j i| ≤ D) ∧

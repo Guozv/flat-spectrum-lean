@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.Real.Sqrt
 
-/-! The trace and energy inequalities in §§1 and 4. The spectral inputs of
+/-! The trace and energy inequalities in §§2 and 8. The spectral inputs of
 `bounds_of_spectrum` will all be discharged for actual graphs in Graph.lean. -/
 @[expose] public section
 noncomputable section

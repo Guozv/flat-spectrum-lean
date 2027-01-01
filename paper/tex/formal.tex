@@ -1,0 +1,33 @@
+\section{Formal verification}\label{sec:formal}
+
+The Lean 4 library uses unnormalized additive Fourier sums and extends multiplicative characters by zero. The Gauss sums in Section~\ref{sec:transfer} include the factor $p^{-1/2}$. Both extrema are defined as infima of common nonnegative bounds. The library proves attainment by finiteness for nonempty cyclic families and by compactness for power sums (\texttt{turan\_attained}).
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declaration in \texttt{FlatSpectrum}\\
+\midrule
+Theorem~\ref{thm:main}, generating sets & \texttt{prime\_cyclic\_sets}\\
+Theorem~\ref{thm:main}, circulant graphs & \texttt{prime\_theorem}\\
+Theorem~\ref{thm:exact}, coefficient form & \texttt{matching\_exact}\\
+Lemma~\ref{lem:gauss}, high-order sample & \texttt{Gauss.high\_order\_equidistribution}\\
+Proposition~\ref{thm:seed}, fractional kernel & \texttt{fractional\_kernel}\\
+Corollary~\ref{cor:welch}, harmonic frames & \texttt{harmonic\_frames}\\
+Corollary~\ref{cor:powers}, extremal ratio & \texttt{turan\_linear\_asymptotic}\\
+Corollary~\ref{cor:powers}, roots of unity & \texttt{turan\_linear\_witnesses}\\
+Corollary~\ref{thm:regular}, regular graphs & \texttt{flat\_spectra}\\
+Corollary~\ref{cor:energy}, edge budget & \texttt{graph\_energy\_sequence}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The phase transfer uses \texttt{RojasLeon} as an explicit proposition parameter. It expresses the prime-field case of \cite[Theorem~4]{rojas} with one character variable, fixed positive exponents, trivial twists and evaluation at one. The cited theorem itself is external to the library. The development checks independence, the change of sign in the Gauss sums and the removal of characters of small order. The exact matching theorem, the signing argument and the finite lower bounds require no such parameter.
+
+The formal proof represents trigonometric polynomials by their coefficient arrays and encodes their energy as the sum of squared coefficient moduli. It carries the approximate matching estimate directly into the finite-field step. Section~\ref{sec:transfer} uses exact matching to simplify that argument. The formal bound at fixed tolerance has numerator $1+3\eps$ in place of $1+2\eps$, with the same asymptotic conclusion. The operator bound for the graph uses the equivalent scale $\sigma\sqrt p$. The formal harmonic frames use complex coordinates with a real Gram matrix. The sine and cosine change of basis in Section~\ref{sec:frames} and the parity observation in Section~1 are elementary observations in the text.
+
+\paragraph{Availability.}
+The \href{https://github.com/Guozv/flat-spectrum-lean/tree/v2.0.0}{source archive} pins the dependencies and includes checks of types and axioms and a kernel replay log. The prime-order construction appeared in \cite[Proposition~7]{baseline}. This version adds the extremal formulation, exact matching, frame and power-sum results.
+
+\paragraph{Use of AI tools.}
+OpenAI Codex assisted in developing the constructions and proofs, searching the literature, implementing the Lean formalization, testing the statements and preparing the manuscript.

@@ -47,3 +47,86 @@ example (h : ρ ≤ 1/2) :
 
 example : EnergyBudget (1/6) := one_sixth ext
 end Main
+
+/- The new claims are checked through the public umbrella import. -/
+open scoped ComplexConjugate
+
+example {ρ ε : ℝ} (a : 0 < ρ) (b : ρ < 1) (c : 0 < ε) (h : ε < 1/4) :
+    ∃ (d D : ℕ) (j : Fin d → ℤ) (f g : Fin d → ℂ) (opp : Fin d → Fin d),
+      Function.Injective j ∧ (∀ i, j i ≠ 0) ∧ (∀ i, |j i| ≤ D) ∧
+      (∀ i, j (opp i) = -j i ∧ f (opp i) = conj (f i) ∧ g (opp i) = conj (g i)) ∧
+      1 - ε ≤ ∑ i, ‖f i‖^2 ∧ (∀ i, ‖f i‖ = ‖g i‖) ∧
+      ∀ z : ℂ, ‖z‖ = 1 →
+        (∃ r : ℝ, (r : ℂ) = ∑ i, f i * z ^ j i ∧
+          -(1+ε)*(ρ/scale ρ) ≤ r ∧ r ≤ (1+ε)*((1-ρ)/scale ρ)) ∧
+        (∃ s : ℝ, (s : ℂ) = ∑ i, g i * z ^ j i ∧ |s| ≤ 1+ε) :=
+  matching_exact a b c h
+
+section NewResults
+
+variable (external : RojasLeon) {ρ : ℝ} (a : 0 < ρ) (b : ρ < 1)
+  (q k : ℕ → ℕ) (hq : Tendsto q atTop atTop)
+  (ok : ∀ᶠ n in atTop, (q n).Prime ∧ k n < q n ∧ Even (k n))
+  (density : Tendsto (fun n => (k n : ℝ) / q n) atTop (𝓝 ρ))
+
+example :
+    (∀ᶠ n in atTop, ∃ S : Finset (ZMod (q n)),
+      FourierSet (q n) (k n) (cyclicMin (q n) (k n)) S) ∧
+    Tendsto (fun n => cyclicMin (q n) (k n) /
+      √((k n : ℝ) * ((q n : ℝ) - k n) / ((q n : ℝ) - 1))) atTop (𝓝 1) :=
+  prime_cyclic_sets external a b q k hq ok density
+
+example : ∃ S : (n : ℕ) → Finset (ZMod (q n)),
+    (∀ᶠ n in atTop, IsHarmonicFrame (q n) (k n) (S n)) ∧
+    Tendsto (fun n => frameCoherence (harmonicFrame (S n)) /
+      √(((q n : ℝ) - k n) / ((k n : ℝ) * ((q n : ℝ) - 1)))) atTop (𝓝 1) :=
+  harmonic_frames external a b q k hq ok density
+
+example (rate : Tendsto (fun m => (k m : ℝ) / m) atTop (𝓝 ρ)) :
+    Tendsto (fun m => turan (k m) m /
+      √((k m : ℝ) * (1 - ((k m : ℝ) - 1) / m))) atTop (𝓝 1) :=
+  turan_linear_asymptotic external a b k rate
+
+example (rate : Tendsto (fun m => (k m : ℝ) / m) atTop (𝓝 ρ)) :
+    ∃ (p : ℕ → ℕ) (L : ℕ → ℝ), (∀ m, m < p m ∧ (p m).Prime) ∧
+      Tendsto (fun m => (p m : ℝ) / m) atTop (𝓝 1) ∧
+      Tendsto (fun m => L m / √(m : ℝ)) atTop (𝓝 (scale ρ)) ∧
+      ∀ᶠ m in atTop, ∃ z : Fin (k m) → ℂ, Function.Injective z ∧ (∀ i, ‖z i‖ = 1) ∧
+        (∀ i, z i ^ p m = 1) ∧ (∀ i, ∃ l, z l = conj (z i)) ∧
+        ∀ j : ℕ, 1 ≤ j → j ≤ m → ‖∑ i, z i ^ j‖ ≤ L m :=
+  turan_linear_witnesses external a b k rate
+
+end NewResults
+
+example : turan 1 1 = 1 := by
+  apply le_antisymm
+  · exact turan_le (by decide : 0 < 1) (fun _ : Fin 1 => (1 : ℂ))
+      (fun _ => norm_one) (by simp)
+  · simpa using turan_lower (by decide : 0 < 1) (by decide : 0 < 1) le_rfl
+
+example (p : ℕ) :
+    ¬ FourierSet p 1 0 ({0} : Finset (ZMod p)) := fun s => s.zero (by simp)
+
+/- At an odd prime order the empty selection extends to a single root
+by the odd-length construction. This also tests m = p - 1. -/
+example : ∃ z : Fin 1 → ℂ, Function.Injective z ∧ (∀ i, ‖z i‖ = 1) ∧
+    (∀ i, z i ^ 3 = 1) ∧ (∀ i, ∃ l, z l = conj (z i)) ∧
+    ∀ j : ℕ, 1 ≤ j → j ≤ 2 → ‖∑ i, z i ^ j‖ ≤ 0 + (1 : ℝ) := by
+  apply Turan.power_witness (S := ∅) (p := 3) (by decide) (by decide)
+  exact ⟨rfl, by simp, by simp, by simp⟩
+
+/- Tuples with coincident entries are included in the upper-bound interface. -/
+example (u : ℂ) (hu : ‖u‖ = 1) : turan 2 2 ≤ 2 := by
+  apply turan_le (by decide) (fun _ : Fin 2 => u) (fun _ => hu)
+  intro j _ _
+  simp [two_smul, ← two_mul, norm_pow, hu]
+
+example : 1 ≤ turan 2 2 := by
+  have h := turan_lower (k := 2) (m := 2) (by decide) (by decide) le_rfl
+  norm_num at h
+  exact h
+
+example (k m : ℕ) (hm : 0 < m) :
+    ∃ z : Fin k → ℂ, (∀ i, ‖z i‖ = 1) ∧
+      ∀ j : ℕ, 1 ≤ j → j ≤ m → ‖∑ i, z i ^ j‖ ≤ turan k m :=
+  turan_attained k m hm

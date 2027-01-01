@@ -1,0 +1,86 @@
+\section{Harmonic frames at the Welch bound}\label{sec:frames}
+
+For $N$ unit vectors $v_1,\ldots,v_N$ in $\CC^k$ their coherence is
+$\mu=\max_{i\ne j}|\langle v_i,v_j\rangle|$, with the inner product linear in the first variable. The Welch bound \cite{welch} for $N>k$ is
+\begin{equation}\label{eq:welch}
+ \mu\ge W(N,k):=\sqrt{\frac{N-k}{k(N-1)}}.
+\end{equation}
+Indeed, for the $N\times k$ matrix $V$ of rows $v_i$,
+\[
+ N+N(N-1)\mu^2
+ \ \ge\ \|VV^*\|_F^2
+ =\|V^*V\|_F^2
+ \ \ge\ \frac{(\operatorname{tr} V^*V)^2}{k}
+ =\frac{N^2}{k}.
+\]
+The equality follows by cycling the factors in the trace, and the last inequality follows from Cauchy--Schwarz on the diagonal.
+
+For a subset $S\subseteq\FF_p^\times$ of size $k$ take the partial Fourier matrix with rows
+\[
+ v_a=k^{-1/2}\big(\psi_p(ax)\big)_{x\in S},\qquad a\in\FF_p .
+\]
+The rows are unit vectors. Character orthogonality gives $V^*V=(p/k)I_k$, so they form a tight frame. Their inner products are
+\begin{equation}\label{eq:gram}
+ \langle v_a,v_b\rangle=k^{-1}\sum_{x\in S}\psi_p((a-b)x).
+\end{equation}
+For $S=-S$ all these numbers are real. Equivalently one can replace each pair of columns indexed by $x,-x$ by its cosine and sine columns with scale $\sqrt{2/k}$, preserving the Gram matrix.
+
+\begin{corollary}\label{cor:welch}
+Under the assumptions of Theorem~\ref{thm:main} there are harmonic unit norm tight frames of $p$ vectors in dimension $k$ with a real Gram matrix and coherence $(1+o(1))W(p,k)$.
+\end{corollary}
+\begin{proof}
+Every nonzero difference occurs in \eqref{eq:gram}, so $\mu=D_p(S)/k$. Apply \eqref{eq:sharp} and \eqref{eq:welch}.
+\end{proof}
+
+An exact equiangular harmonic frame would require a difference set \cite[Theorem~2]{DingFeng2008}. Our symmetry obstruction in Section~1 explains why the asymptotic formulation is natural even for the special choice $k=(p-1)/2$ when that degree is even.
+
+\section{Power sums in the linear range}\label{sec:powers}
+
+For integers $1\le k\le m$ define
+\[
+ P(k,m)=\min_{\substack{z_1,\ldots,z_k\in\CC\\ |z_i|=1}}
+            \max_{1\le j\le m}\left|\sum_{i=1}^k z_i^j\right|.
+\]
+Compactness gives a minimum, and the tuple may contain repeated points.
+Leenman and Tijdeman
+\cite[pp.~387--388]{LeenmanTijdeman1974} considered lower bounds at
+$m=2k$. The connection with the coherence of a Vandermonde matrix is
+explicit in \cite[Proposition~2 of the preprint]{BDFKK2011}.
+The Newman--Cassels--Szalay lower bound
+\cite[Lemma~4]{turan2007} is attained at some linear parameter pairs.
+For instance, for a fixed prime power $q$ and $d\ge3$, a cyclic Singer
+difference set \cite[Theorem~2.1 of the preprint]{EHKX1999}
+has size $k=(q^{d-1}-1)/(q-1)$ in a group of order $qk+1$.
+Its nonconstant character sums have constant modulus, giving equality
+at $m=qk$. These orders grow by a factor tending to $q$.
+
+Andersson \cite[Theorem~2 and Remark~1 of the preprint, $h=2$]{AnderssonPower2008}
+provides unit complex numbers with a bound of $(1+o(1))\sqrt{k}$ up to
+$k^2$ powers. When $k/m\to\rho\in(0,1)$, the lower bound has
+leading constant $\sqrt{1-\rho}$ on the scale $\sqrt{k}$.
+The circulant construction attains this constant along every such
+sequence with distinct roots of unity closed under conjugation.
+In particular, the power sums in this construction are all real.
+
+\begin{corollary}\label{cor:powers}
+If $m\to\infty$ and $k/m\to\rho\in(0,1)$, then
+\[
+ P(k,m)=(1+o(1))\sqrt{k\left(1-\frac{k-1}{m}\right)} .
+\]
+The upper bound can be witnessed by distinct $p$th roots of unity closed under conjugation, with $p$ prime, $p>m$ and $p/m\to1$.
+\end{corollary}
+
+\begin{proof}
+For the lower bound, apply \eqref{eq:welch} to the $m+1$ unit vectors
+\[
+ k^{-1/2}(z_1^a,\ldots,z_k^a),\qquad 0\le a\le m.
+\]
+Every off-diagonal inner product has modulus at most the maximum in the definition of $P(k,m)$ for this tuple, divided by $k$. Thus $P(k,m)\ge kW(m+1,k)$, exactly the stated square root.
+
+Take $p$ to be the least prime strictly larger than $m$. The prime number theorem gives $p/m\to1$. Set $k'=2\lfloor k/2\rfloor$. Since $k'/p\to\rho$, Theorem~\ref{thm:main} gives sets $S\in\mathcal S(p,k')$ attaining \eqref{eq:sharp} asymptotically. Use the roots $\psi_p(x)$ for $x\in S$. If $k$ is odd, adjoin $1$, which was absent because $0\notin S$. The roots are distinct and closed under conjugation. All exponents $1,\ldots,m$ are nonzero modulo $p$, so
+\[
+ P(k,m)\le D_p(S)+1
+ \le (1+o(1))\sqrt{\frac{k'(p-k')}{p-1}}+1 .
+\]
+After division by $\sqrt m$, both this upper bound and the lower bound tend to $\sqrt{\rho(1-\rho)}$.
+\end{proof}

@@ -2,7 +2,7 @@ module
 
 public import FlatSpectrum.Regular
 
-/-! A direct dual certificate for §5. Testing a rounded graph against the
+/-! A direct dual certificate for the energy bound. Testing a rounded graph against the
 fractional seed avoids evaluating a nuclear norm of a non-graph matrix. -/
 @[expose] public section
 noncomputable section

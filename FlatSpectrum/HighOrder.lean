@@ -3,7 +3,7 @@ module
 public import FlatSpectrum.Equidistribution
 public import Mathlib.MeasureTheory.Group.Integral
 
-/-! Lemma 3 with the paper's positive Gauss sums and the whole high-order
+/-! The phase lemma with the paper's positive Gauss sums and the whole high-order
 sample. The variable-characteristic theorem is an explicit parameter. -/
 @[expose] public section
 noncomputable section
@@ -67,7 +67,7 @@ def sample (q d : ℕ) [Fact q.Prime] : Finset (Character q) := by
   let _ := Fintype.ofFinite (Character q)
   exact univ.filter fun χ => 4 * d < orderOf χ
 
-/-- Lemma 3. For fixed d and any continuous real test on the ambient
+/-- For fixed d and any continuous real test on the ambient
 complex space, the average over exactly the characters of order above 4d
 converges to Haar probability on the product of d circles. -/
 theorem high_order_equidistribution (external : RojasLeon) (hd : 0 < d)

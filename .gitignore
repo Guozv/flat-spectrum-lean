@@ -1,5 +1,6 @@
 /.lake/
 /audit/
+/author-notes/
 *.olean
 *.ilean
 __pycache__/

@@ -4,7 +4,7 @@ public import FlatSpectrum.Graph
 public import FlatSpectrum.Limits
 public import FlatSpectrum.Repair
 
-/-! The analytic conclusion of Theorem 1 and its implication for §5.
+/-! The regular graph construction and its energy application.
 The graph-existence statements below are propositions, never axioms.
 In particular the construction is an explicit input to the reductions. -/
 @[expose] public section
@@ -31,7 +31,7 @@ theorem regular_energy_limit {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1)
   exact ⟨energy_limit hρ hρ' hk hL (hb.mono fun _ h => h.1) (hb.mono fun _ h => h.2.1),
     energy_ratio_limit hρ hρ' hk hL (hb.mono fun _ h => h.1) (hb.mono fun _ h => h.2.1)⟩
 
-/-- The existence part of Theorem 1, with all sequence quantifiers. -/
+/-- Regular graph existence, with all sequence quantifiers. -/
 def FlatExistence (ρ : ℝ) : Prop :=
   ∀ k : ℕ → ℕ, (∀ᶠ n in atTop, k n < n ∧ Even (n * k n)) →
     Tendsto (fun n => (k n : ℝ) / n) atTop (𝓝 ρ) →
@@ -39,7 +39,7 @@ def FlatExistence (ρ : ℝ) : Prop :=
       (∀ᶠ n in atTop, (G n).IsRegularOfDegree (k n) ∧ lambdaStar (G n) (k n) ≤ L n) ∧
       Tendsto (fun n => L n / √(n : ℝ)) atTop (𝓝 (scale ρ))
 
-/-- The conclusion with an edge budget as in §5. -/
+/-- The conclusion with an edge budget as in §9. -/
 def EnergyBudget (ρ : ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∃ G : SimpleGraph (Fin n),
     (G.edgeFinset.card : ℝ) ≤ ρ * (n : ℝ)^2 / 2 ∧
@@ -75,7 +75,7 @@ theorem centered_cost {n k : ℕ} (A B : Mat n) :
 def degreeError (G : GraphSeq) (k : ℕ → ℕ) (n : ℕ) (i : Fin n) : ℝ :=
   |((G n).degree i : ℝ) - k n|
 
-/-- The full conclusion of Lemma 5 in sequence form. It does not ask
+/-- The preliminary graph conclusion in sequence form. It does not ask
 for an exactly regular graph. L is an upper bound, not the actual norm. -/
 def PreliminaryInput (ρ : ℝ) : Prop :=
   ∀ k : ℕ → ℕ, (∀ᶠ n in atTop, k n < n ∧ Even (n * k n)) →
@@ -85,7 +85,7 @@ def PreliminaryInput (ρ : ℝ) : Prop :=
       ((fun n => ∑ i, degreeError G₀ k n i ^ 2) =o[atTop] (fun n => (n : ℝ) ^ 2)) ∧
       ∀ᶠ n in atTop, lambdaStar (G₀ n) (k n) ≤ L n
 
-/-- The combinatorial ingredient of Lemma 6. It applies to an arbitrary
+/-- The combinatorial ingredient of degree repair. It applies to an arbitrary
 suitable input graph sequence, without a prescribed bound on the final
 operator norm. The change log records the local guards on the construction. -/
 def PathInput (ρ : ℝ) : Prop :=

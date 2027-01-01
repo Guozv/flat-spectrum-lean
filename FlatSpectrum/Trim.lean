@@ -5,7 +5,7 @@ public import FlatSpectrum.Graph
 /-!
 # Rounding a fractional graph under an edge budget
 
-The finite deletion step in §5 of the companion argument. We round each
+The finite deletion step in the alternative energy proof. We round each
 unordered pair by the same threshold, remove loops, and keep an arbitrary
 subset of the permitted size. The cost is in ordered adjacency entries, so
 every deleted edge contributes exactly two units. No regularity is used.

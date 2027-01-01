@@ -24,7 +24,7 @@ open scoped Classical ComplexConjugate
 namespace FlatSpectrum
 open Transfer (sigma)
 
-/-- Lemma 2, with strict ℓ¹ error as in the paper. The Laurent coefficients
+/-- Approximate matching with strict ℓ¹ error. The Laurent coefficients
 are indexed by distinct nonzero integers and satisfy conjugate symmetry. -/
 theorem matching_strict {ρ ε : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1) (he : 0 < ε) (he' : ε < 1/4) :
     ∃ (d D : ℕ) (j : Fin d → ℤ) (f g : Fin d → ℂ) (opp : Fin d → Fin d),
@@ -47,7 +47,7 @@ theorem matching_strict {ρ ε : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1) (he : 0 < �
 
 variable {ρ : ℝ}
 
-/-- §3. The same positive tolerance tends to zero in the explicit Fourier
+/-- §4. The same positive tolerance tends to zero in the explicit Fourier
 and variance bounds, for every sufficiently large prime. -/
 theorem fractional_kernel (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) :
     ∃ ε : ℕ → ℝ, (∀ n, 0 < ε n) ∧ Tendsto ε atTop (𝓝 0) ∧
@@ -59,12 +59,12 @@ theorem fractional_kernel (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) 
     (analytic_of_two_inputs hρ hρ' (matchingInput hρ hρ') (gaussInput_of_rojasLeon external))
     tendsto_id
 
-/-- §3. Uniform row variance, exact sums and a spectral upper bound. -/
+/-- §4. Uniform row variance, exact sums and a spectral upper bound. -/
 theorem fractional_theorem (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) :
     FractionalInput ρ :=
   fractional_of_inputs hρ hρ' (matchingInput hρ hρ') external
 
-/-- §6. Circulant structure, exact degree and both ratios, for any sequence
+/-- §5. Circulant structure, exact degree and both ratios, for any sequence
 of prime orders tending to infinity, including repeated primes. -/
 theorem prime_theorem (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1)
     (q k : ℕ → ℕ) (hq : Tendsto q atTop atTop)
@@ -76,13 +76,13 @@ theorem prime_theorem (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1)
       Tendsto (fun n => energy (H n) / (scale ρ * ((q n : ℝ) * √(q n : ℝ)))) atTop (𝓝 1) :=
   Circulant.prime_ratios hρ hρ' (matchingInput hρ hρ') external signingInput hq hadm hk
 
-/-- Lemma 5 via deterministic prime restriction instead of independent rounding. -/
+/-- Preliminary graphs by deterministic prime restriction. -/
 theorem preliminary_theorem (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) :
     PreliminaryInput ρ :=
   preliminary_of_prime hρ hρ'
     (Circulant.primeInput_of_inputs hρ hρ' (matchingInput hρ hρ') external signingInput)
 
-/-- Theorem 1 for the complete sequence of orders. Both normalized limits
+/-- The regular graph application for the complete sequence of orders. Both normalized limits
 are proved for the very same sequence of regular simple graphs. -/
 theorem flat_spectra (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1)
     (k : ℕ → ℕ) (hadm : ∀ᶠ n in atTop, k n < n ∧ Even (n * k n))
@@ -100,7 +100,7 @@ theorem flat_spectra (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1)
   rw [div_self hp.ne'] at hd
   exact hd.congr' (.of_forall fun n => by simp only [id,div_div,mul_comm (scale ρ)])
 
-/-- §5. One sequence meets the edge budget and the asymptotic energy
+/-- §9. One sequence meets the edge budget and the asymptotic energy
 target. The degree is the largest even integer at most ρ n. -/
 theorem graph_energy_sequence (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ ≤ 1/2) :
     ∃ G : GraphSeq, (∀ᶠ n in atTop, (G n).IsRegularOfDegree (budgetDegree ρ n) ∧

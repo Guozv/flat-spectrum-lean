@@ -116,7 +116,7 @@ theorem remove_constant_direction (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
   · simp [c, hi]
   · rw [hdeg i hi, hdeg j hj, smul_comm c]
 
-/-- §§1 and 4. The spectral lower bound and both energy inequalities. -/
+/-- §§2 and 8. The spectral lower bound and both energy inequalities. -/
 theorem regular_bounds (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
     (hr : G.IsRegularOfDegree k) (hn : 0 < n) {L : ℝ} (hL : lambdaStar G k ≤ L) :
     (k : ℝ) * ((n : ℝ) - k) ≤ L * (energy G - k) ∧

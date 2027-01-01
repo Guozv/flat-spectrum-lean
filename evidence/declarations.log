@@ -1,0 +1,774 @@
+FlatSpectrum.prime_cyclic_sets {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) (q k : ℕ → ℕ)
+  (hq : Tendsto q atTop atTop) (hadm : ∀ᶠ (n : ℕ) in atTop, Nat.Prime (q n) ∧ k n < q n ∧ Even (k n))
+  (hk : Tendsto (fun n => ↑(k n) / ↑(q n)) atTop (𝓝 ρ)) :
+  (∀ᶠ (n : ℕ) in atTop, ∃ S, FourierSet (q n) (k n) (cyclicMin (q n) (k n)) S) ∧
+    Tendsto (fun n => cyclicMin (q n) (k n) / traceScale (q n) (k n)) atTop (𝓝 1)
+FlatSpectrum.primeFourier : PrimeFourier
+FlatSpectrum.matching_exact {ρ ε : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1) (he : 0 < ε) (he' : ε < 1 / 4) :
+  ∃ d D j f g opp,
+    Function.Injective j ∧
+      (∀ (i : Fin d), j i ≠ 0) ∧
+        (∀ (i : Fin d), |j i| ≤ ↑D) ∧
+          (∀ (i : Fin d), j (opp i) = -j i ∧ f (opp i) = (starRingEnd ℂ) (f i) ∧ g (opp i) = (starRingEnd ℂ) (g i)) ∧
+            1 - ε ≤ ∑ i, ‖f i‖ ^ 2 ∧
+              (∀ (i : Fin d), ‖f i‖ = ‖g i‖) ∧
+                ∀ (z : ℂ),
+                  ‖z‖ = 1 →
+                    (∃ r,
+                        ↑r = ∑ i, f i * z ^ j i ∧
+                          -(1 + ε) * (ρ / Transfer.sigma ρ) ≤ r ∧ r ≤ (1 + ε) * ((1 - ρ) / Transfer.sigma ρ)) ∧
+                      ∃ s, ↑s = ∑ i, g i * z ^ j i ∧ |s| ≤ 1 + ε
+FlatSpectrum.harmonic_frames (external : RojasLeon) {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1) (q k : ℕ → ℕ)
+  (hq : Tendsto q atTop atTop) (hadm : ∀ᶠ (n : ℕ) in atTop, Nat.Prime (q n) ∧ k n < q n ∧ Even (k n))
+  (hk : Tendsto (fun n => ↑(k n) / ↑(q n)) atTop (𝓝 ρ)) :
+  ∃ S,
+    (∀ᶠ (n : ℕ) in atTop, IsHarmonicFrame (q n) (k n) (S n)) ∧
+      Tendsto (fun n => frameCoherence (harmonicFrame (S n)) / welchNumber (q n) (k n)) atTop (𝓝 1)
+FlatSpectrum.turan_linear_asymptotic {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) (k : ℕ → ℕ)
+  (hk : Tendsto (fun m => ↑(k m) / ↑m) atTop (𝓝 ρ)) :
+  Tendsto (fun m => turan (k m) m / √(↑(k m) * (1 - (↑(k m) - 1) / ↑m))) atTop (𝓝 1)
+FlatSpectrum.turan_linear_witnesses {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) (k : ℕ → ℕ)
+  (hk : Tendsto (fun m => ↑(k m) / ↑m) atTop (𝓝 ρ)) :
+  ∃ q L,
+    (∀ (m : ℕ), m < q m ∧ Nat.Prime (q m)) ∧
+      Tendsto (fun m => ↑(q m) / ↑m) atTop (𝓝 1) ∧
+        Tendsto (fun m => L m / √↑m) atTop (𝓝 (scale ρ)) ∧
+          ∀ᶠ (m : ℕ) in atTop,
+            ∃ z,
+              Function.Injective z ∧
+                (∀ (i : Fin (k m)), ‖z i‖ = 1) ∧
+                  (∀ (i : Fin (k m)), z i ^ q m = 1) ∧
+                    (∀ (i : Fin (k m)), ∃ l, z l = (starRingEnd ℂ) (z i)) ∧
+                      ∀ (j : ℕ), 1 ≤ j → j ≤ m → ‖∑ i, z i ^ j‖ ≤ L m
+FlatSpectrum.welch_bound.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype J] [Fintype I] (v : I → J → ℂ)
+  (hk : 0 < Fintype.card J) (hkn : Fintype.card J < Fintype.card I) {d L : ℝ} (hL : 0 ≤ L)
+  (hd : ∀ (i : I), ∑ j, ‖v i j‖ ^ 2 = d) (hb : ∀ (i l : I), i ≠ l → ‖frameGram v i l‖ ≤ L) :
+  √(d ^ 2 * (↑(Fintype.card I) - ↑(Fintype.card J)) / (↑(Fintype.card J) * (↑(Fintype.card I) - 1))) ≤ L
+FlatSpectrum.power_lower {k m : ℕ} (hm : 0 < m) (hk : 0 < k) (hkm : k ≤ m) (z : Fin k → ℂ)
+  (hz : ∀ (i : Fin k), ‖z i‖ = 1) {L : ℝ} (hL : 0 ≤ L) (hb : ∀ (j : ℕ), 1 ≤ j → j ≤ m → ‖∑ i, z i ^ j‖ ≤ L) :
+  √(↑k * (1 - (↑k - 1) / ↑m)) ≤ L
+FlatSpectrum.FourierSet.trace_le {p k : ℕ} {L : ℝ} {S : Finset (ZMod p)} (hS : FourierSet p k L S) (hp : Nat.Prime p)
+  (hk : 0 < k) (hlt : k < p) : traceScale p k ≤ L
+FlatSpectrum.cyclic_min_asymptotic {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) (q k : ℕ → ℕ)
+  (hq : Tendsto q atTop atTop) (hadm : ∀ᶠ (n : ℕ) in atTop, Nat.Prime (q n) ∧ k n < q n ∧ Even (k n))
+  (hk : Tendsto (fun n => ↑(k n) / ↑(q n)) atTop (𝓝 ρ)) :
+  Tendsto (fun n => cyclicMin (q n) (k n) / traceScale (q n) (k n)) atTop (𝓝 1)
+FlatSpectrum.FourierSet.attained {p k : ℕ} {L : ℝ} {S : Finset (ZMod p)} (hS : FourierSet p k L S) (hp : Nat.Prime p) :
+  ∃ T, FourierSet p k (cyclicMin p k) T
+FlatSpectrum.welch_coherence.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] (v : I → J → ℂ)
+  (hk : 0 < Fintype.card J) (hkn : Fintype.card J < Fintype.card I) (hu : ∀ (i : I), ∑ j, ‖v i j‖ ^ 2 = 1) :
+  welchNumber (Fintype.card I) (Fintype.card J) ≤ frameCoherence v
+FlatSpectrum.turan_lower {k m : ℕ} (hm : 0 < m) (hk : 0 < k) (hkm : k ≤ m) : √(↑k * (1 - (↑k - 1) / ↑m)) ≤ turan k m
+FlatSpectrum.turan_attained (k m : ℕ) (hm : 0 < m) :
+  ∃ z, (∀ (i : Fin k), ‖z i‖ = 1) ∧ ∀ (j : ℕ), 1 ≤ j → j ≤ m → ‖∑ i, z i ^ j‖ ≤ turan k m
+FlatSpectrum.flat_spectra {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) (k : ℕ → ℕ)
+  (hadm : ∀ᶠ (n : ℕ) in atTop, k n < n ∧ Even (n * k n)) (hk : Tendsto (fun n => ↑(k n) / ↑n) atTop (𝓝 ρ)) :
+  ∃ G,
+    (∀ᶠ (n : ℕ) in atTop, (G n).IsRegularOfDegree (k n)) ∧
+      Tendsto (fun n => lambdaStar (G n) (k n) / (scale ρ * √↑n)) atTop (𝓝 1) ∧
+        Tendsto (fun n => energy (G n) / (scale ρ * (↑n * √↑n))) atTop (𝓝 1)
+FlatSpectrum.prime_theorem {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) (q k : ℕ → ℕ)
+  (hq : Tendsto q atTop atTop) (hadm : ∀ᶠ (n : ℕ) in atTop, Nat.Prime (q n) ∧ k n < q n ∧ Even (k n))
+  (hk : Tendsto (fun n => ↑(k n) / ↑(q n)) atTop (𝓝 ρ)) :
+  ∃ H,
+    (∀ᶠ (n : ℕ) in atTop, Circulant.IsCirculant (H n) ∧ (H n).IsRegularOfDegree (k n)) ∧
+      Tendsto (fun n => lambdaStar (H n) (k n) / (scale ρ * √↑(q n))) atTop (𝓝 1) ∧
+        Tendsto (fun n => energy (H n) / (scale ρ * (↑(q n) * √↑(q n)))) atTop (𝓝 1)
+FlatSpectrum.graph_energy_sequence {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2) :
+  ∃ G,
+    (∀ᶠ (n : ℕ) in atTop, (G n).IsRegularOfDegree (budgetDegree ρ n) ∧ ↑(G n).edgeFinset.card ≤ ρ * ↑n ^ 2 / 2) ∧
+      Tendsto (fun n => energy (G n) / (scale ρ * (↑n * √↑n))) atTop (𝓝 1)
+FlatSpectrum.graph_energy {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) : EnergyBudget ρ
+FlatSpectrum.one_sixth (external : RojasLeon) : EnergyBudget (1 / 6)
+FlatSpectrum.matchingInput {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1) : MatchingInput ρ
+FlatSpectrum.matching_strict {ρ ε : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1) (he : 0 < ε) (he' : ε < 1 / 4) :
+  ∃ d D j f g opp,
+    Function.Injective j ∧
+      (∀ (i : Fin d), j i ≠ 0) ∧
+        (∀ (i : Fin d), |j i| ≤ ↑D) ∧
+          (∀ (i : Fin d), j (opp i) = -j i ∧ f (opp i) = (starRingEnd ℂ) (f i) ∧ g (opp i) = (starRingEnd ℂ) (g i)) ∧
+            1 - ε ≤ ∑ i, ‖f i‖ ^ 2 ∧
+              ∑ i, |‖f i‖ - ‖g i‖| < ε ∧
+                ∀ (z : ℂ),
+                  ‖z‖ = 1 →
+                    (∃ r,
+                        ↑r = ∑ i, f i * z ^ j i ∧
+                          -(1 + ε) * (ρ / Transfer.sigma ρ) ≤ r ∧ r ≤ (1 + ε) * ((1 - ρ) / Transfer.sigma ρ)) ∧
+                      ‖∑ i, g i * z ^ j i‖ ≤ 1 + ε
+FlatSpectrum.Gauss.high_order_equidistribution {d : ℕ} (external : RojasLeon) (hd : 0 < d) (f : (Fin d → ℂ) → ℝ)
+  (hf : Continuous f) (ε : ℝ) (he : 0 < ε) :
+  ∀ᶠ (q : ℕ) in atTop,
+    ∀ [inst : Fact (Nat.Prime q)],
+      0 < (Gauss.sample q d).card ∧
+        |(∑ χ ∈ Gauss.sample q d, f (Gauss.phases d χ)) / ↑(Gauss.sample q d).card - Gauss.haarMean f| < ε
+FlatSpectrum.gaussInput_of_rojasLeon (h : RojasLeon) : GaussInput
+FlatSpectrum.fractional_kernel {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) :
+  ∃ ε,
+    (∀ (n : ℕ), 0 < ε n) ∧
+      Tendsto ε atTop (𝓝 0) ∧
+        ∀ᶠ (q : ℕ) in atTop,
+          Nat.Prime q →
+            ∃ G x x_1, Fintype.card G = q ∧ ∃ ψ h, Transfer.AdditivePhase ψ ∧ Transfer.FractionalKernel ψ ρ (ε q) h
+FlatSpectrum.fractional_theorem {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) : FractionalInput ρ
+FlatSpectrum.signingInput : SigningInput
+FlatSpectrum.preliminary_theorem {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) : PreliminaryInput ρ
+FlatSpectrum.pathInput {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1) : PathInput ρ
+FlatSpectrum.half_regular (k : ℕ → ℕ) (hp : ∀ᶠ (n : ℕ) in atTop, k n < n ∧ Even (n * k n))
+  (hd : (fun n => |↑(k n) - ↑n / 2|) =o[atTop] fun n => √↑n) : RegularConclusion (1 / 2) k
+FlatSpectrum.half_regular_budget : RegularConclusion (1 / 2) (budgetDegree (1 / 2))
+FlatSpectrum.regular_from_preliminary {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1) (pre : PreliminaryInput ρ) (k : ℕ → ℕ)
+  (hp : ∀ᶠ (n : ℕ) in atTop, k n < n ∧ Even (n * k n)) (hk : Tendsto (fun n => ↑(k n) / ↑n) atTop (𝓝 ρ)) :
+  RegularConclusion ρ k
+FlatSpectrum.regular_reduction {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1) (pre : PreliminaryInput ρ) (paths : PathInput ρ)
+  (k : ℕ → ℕ) (hadm : ∀ᶠ (n : ℕ) in atTop, k n < n ∧ Even (n * k n)) (hk : Tendsto (fun n => ↑(k n) / ↑n) atTop (𝓝 ρ)) :
+  ∃ G L,
+    (∀ᶠ (n : ℕ) in atTop, (G n).IsRegularOfDegree (k n) ∧ lambdaStar (G n) (k n) ≤ L n) ∧
+      Tendsto (fun n => L n / √↑n) atTop (𝓝 (scale ρ)) ∧
+        Tendsto (fun n => energy (G n) / (scale ρ * (↑n * √↑n))) atTop (𝓝 1)
+FlatSpectrum.regular_bounds {n k : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hr : G.IsRegularOfDegree k)
+  (hn : 0 < n) {L : ℝ} (hL : lambdaStar G k ≤ L) :
+  ↑k * (↑n - ↑k) ≤ L * (energy G - ↑k) ∧
+    (energy G - ↑k) ^ 2 ≤ (↑n - 1) * (↑k * (↑n - ↑k)) ∧ ↑k * (↑n - ↑k) ≤ (↑n - 1) * L ^ 2
+FlatSpectrum.trace_lower_bound {n k : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hr : G.IsRegularOfDegree k)
+  (hn : 1 < n) : √(↑k * (↑n - ↑k) / (↑n - 1)) ≤ lambdaStar G k
+FlatSpectrum.regular_energy_limit {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1) (G : GraphSeq) {k : ℕ → ℕ} {L : ℕ → ℝ}
+  (hk : Tendsto (fun n => ↑(k n) / ↑n) atTop (𝓝 ρ)) (hr : ∀ᶠ (n : ℕ) in atTop, (G n).IsRegularOfDegree (k n))
+  (hc : ∀ᶠ (n : ℕ) in atTop, lambdaStar (G n) (k n) ≤ L n) (hL : Tendsto (fun n => L n / √↑n) atTop (𝓝 (scale ρ))) :
+  Tendsto (fun n => energy (G n) / (↑n * √↑n)) atTop (𝓝 (scale ρ)) ∧
+    Tendsto (fun n => energy (G n) / (scale ρ * (↑n * √↑n))) atTop (𝓝 1)
+FlatSpectrum.fixed_density_sequence {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2) (matching : MatchingInput ρ)
+  (gauss : GaussInput) :
+  ∃ G,
+    (∀ᶠ (n : ℕ) in atTop, ↑(G n).edgeFinset.card ≤ ρ * ↑n ^ 2 / 2) ∧
+      Tendsto (fun n => energy (G n) / (scale ρ * (↑n * √↑n))) atTop (𝓝 1)
+FlatSpectrum.half_density_explicit (ε : ℝ) (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in atTop, ∃ G, ↑G.edgeFinset.card ≤ ↑n ^ 2 / 4 ∧ (1 - ε) / 2 * (↑n * √↑n) ≤ energy G
+FlatSpectrum.half_density_sequence :
+  ∃ G,
+    (∀ᶠ (n : ℕ) in atTop, ↑(G n).edgeFinset.card ≤ ↑n ^ 2 / 4) ∧
+      Tendsto (fun n => energy (G n) / (↑n * √↑n)) atTop (𝓝 (1 / 2))
+FlatSpectrum.paley_regular_bound {q : ℕ} (hq : Nat.Prime q) (hmod : q % 4 = 1) :
+  ∃ G, G.IsRegularOfDegree ((q - 1) / 2) ∧ lambdaStar G ((q - 1) / 2) ≤ (√↑q + 1) / 2
+FlatSpectrum.energy_of_two_inputs {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1) (matching : MatchingInput ρ) (gauss : GaussInput) :
+  EnergyBudget ρ
+FlatSpectrum.budget_of_seeds {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1)
+  (seeds : ∀ (δ : ℝ), 0 < δ → ∀ᶠ (q : ℕ) in atTop, Nat.Prime q → SeedAt ρ δ q) : EnergyBudget ρ
+FlatSpectrum.Discrepancy.discrepancy_real.{u_1, u_2} {I : Type u_1} {R : Type u_2} {x : I → ℝ} [Fintype I]
+  [DecidableEq I] {M : R → I → ℝ} (hx : ∀ (i : I), 0 ≤ x i ∧ x i ≤ 1) {m C : ℝ} (hC : 0 ≤ C)
+  (hm : ↑(Fintype.card I) ≤ m) (hs : Discrepancy.Signing M fun h => C * √(↑h * Real.log (16 * m / ↑h))) :
+  ∃ y,
+    (∀ (i : I), y i = 0 ∨ y i = 1) ∧
+      ∀ (r : R),
+        |Discrepancy.row M r y - Discrepancy.row M r x| ≤
+          3 * (C * √(Discrepancy.potential x * Real.log (16 * m / Discrepancy.potential x)))
+FlatSpectrum.Repair.repair_littleO (A A₀ : (n : ℕ) → Matrix (Fin n) (Fin n) ℝ) (h : (n : ℕ) → Fin n → ℝ)
+  (small : (fun n => ∑ i, h n i ^ 2) =o[atTop] fun n => ↑n ^ 2)
+  (logs : ∀ᶠ (n : ℕ) in atTop, Nonempty (Repair.ChangeLog (A n) (A₀ n) (h n) (Repair.budget (h n)))) :
+  (fun n => Repair.opNorm (A n - A₀ n)) =o[atTop] fun n => √↑n
+FlatSpectrum.Examples.matching_test : lambdaStar Examples.matching 1 = 1 ∧ energy Examples.matching = 4
+FlatSpectrum.Examples.singleton_test : ⊥.IsRegularOfDegree 0 ∧ lambdaStar ⊥ 0 = 0 ∧ energy ⊥ = 0
+structure FlatSpectrum.FourierSet (p k : ℕ) (L : ℝ) (S : Finset (ZMod p)) : Prop
+number of parameters: 4
+fields:
+  FlatSpectrum.FourierSet.card : S.card = k
+  FlatSpectrum.FourierSet.zero : 0 ∉ S
+  FlatSpectrum.FourierSet.symm : ∀ x ∈ S, -x ∈ S
+  FlatSpectrum.FourierSet.bound : ∀ (a : ZMod p), a ≠ 0 → ‖∑ x ∈ S, rootPhase (a * x)‖ ≤ L
+constructor:
+  FlatSpectrum.FourierSet.mk {p k : ℕ} {L : ℝ} {S : Finset (ZMod p)} (card : S.card = k) (zero : 0 ∉ S)
+    (symm : ∀ x ∈ S, -x ∈ S) (bound : ∀ (a : ZMod p), a ≠ 0 → ‖∑ x ∈ S, rootPhase (a * x)‖ ≤ L) : FourierSet p k L S
+def FlatSpectrum.PrimeFourier : Prop :=
+∀ {ρ : ℝ},
+  RojasLeon →
+    0 < ρ →
+      ρ < 1 →
+        ∀ (q k : ℕ → ℕ),
+          Tendsto q atTop atTop →
+            (∀ᶠ (n : ℕ) in atTop, Nat.Prime (q n) ∧ k n < q n ∧ Even (k n)) →
+              Tendsto (fun n => ↑(k n) / ↑(q n)) atTop (𝓝 ρ) →
+                ∃ L,
+                  Tendsto (fun n => L n / √↑(q n)) atTop (𝓝 (scale ρ)) ∧
+                    ∀ᶠ (n : ℕ) in atTop, ∃ S, FourierSet (q n) (k n) (L n) S
+def FlatSpectrum.cyclicMin : ℕ → ℕ → ℝ :=
+fun p k => sInf {L | 0 ≤ L ∧ ∃ S, FourierSet p k L S}
+def FlatSpectrum.traceScale : ℕ → ℕ → ℝ :=
+fun p k => √(↑k * (↑p - ↑k) / (↑p - 1))
+def FlatSpectrum.rootPhase : {p : ℕ} → ZMod p → ℂ :=
+fun {p} x => if h : NeZero p then ZMod.stdAddChar x else 1
+def FlatSpectrum.harmonicFrame : {p : ℕ} → (S : Finset (ZMod p)) → ZMod p → ↥S → ℂ :=
+fun {p} S a x => rootPhase (a * ↑x) / ↑√↑S.card
+structure FlatSpectrum.IsHarmonicFrame (p k : ℕ) (S : Finset (ZMod p)) : Prop
+number of parameters: 3
+fields:
+  FlatSpectrum.IsHarmonicFrame.prime : Nat.Prime p
+  FlatSpectrum.IsHarmonicFrame.dim : S.card = k
+  FlatSpectrum.IsHarmonicFrame.pos : 0 < k
+  FlatSpectrum.IsHarmonicFrame.proper : k < p
+  FlatSpectrum.IsHarmonicFrame.zero : 0 ∉ S
+  FlatSpectrum.IsHarmonicFrame.symm : ∀ x ∈ S, -x ∈ S
+  FlatSpectrum.IsHarmonicFrame.unit : ∀ (a : ZMod p), ∑ x, ‖harmonicFrame S a x‖ ^ 2 = 1
+  FlatSpectrum.IsHarmonicFrame.tight : ∀ (x y : ↥S),
+      frameGram (Function.swap (harmonicFrame S)) x y = if x = y then ↑p / ↑k else 0
+  FlatSpectrum.IsHarmonicFrame.realGram : ∀ (a b : ZMod p), (frameGram (harmonicFrame S) a b).im = 0
+constructor:
+  FlatSpectrum.IsHarmonicFrame.mk {p k : ℕ} {S : Finset (ZMod p)} (prime : Nat.Prime p) (dim : S.card = k) (pos : 0 < k)
+    (proper : k < p) (zero : 0 ∉ S) (symm : ∀ x ∈ S, -x ∈ S) (unit : ∀ (a : ZMod p), ∑ x, ‖harmonicFrame S a x‖ ^ 2 = 1)
+    (tight : ∀ (x y : ↥S), frameGram (Function.swap (harmonicFrame S)) x y = if x = y then ↑p / ↑k else 0)
+    (realGram : ∀ (a b : ZMod p), (frameGram (harmonicFrame S) a b).im = 0) : IsHarmonicFrame p k S
+def FlatSpectrum.frameCoherence.{u_1, u_2} : {I : Type u_1} → {J : Type u_2} → [Fintype J] → (I → J → ℂ) → ℝ :=
+fun {I} {J} [Fintype J] v => ⨆ a, if a.1 = a.2 then 0 else ‖frameGram v a.1 a.2‖
+def FlatSpectrum.welchNumber : ℕ → ℕ → ℝ :=
+fun n k => √((↑n - ↑k) / (↑k * (↑n - 1)))
+def FlatSpectrum.turan : ℕ → ℕ → ℝ :=
+fun k m => sInf {L | 0 ≤ L ∧ ∃ z, (∀ (i : Fin k), ‖z i‖ = 1) ∧ ∀ (j : ℕ), 1 ≤ j → j ≤ m → ‖∑ i, z i ^ j‖ ≤ L}
+def FlatSpectrum.RojasLeon : Prop :=
+∀ (d : ℕ),
+  0 < d →
+    ∀ (e : Fin d → ℕ),
+      (∀ (i : Fin d), 0 < e i) →
+        ∀ (f : (Fin d → ℂ) → ℝ),
+          Continuous f →
+            ∀ (ε : ℝ),
+              0 < ε →
+                ∀ᶠ (q : ℕ) in atTop,
+                  ∀ [inst : Fact (Nat.Prime q)],
+                    (∀ (i : Fin d), q.Coprime (e i)) →
+                      Gauss.IndependentAt q e →
+                        |(∑ χ ∈ Gauss.admissible q e, f (Gauss.point e χ)) / ↑(Gauss.admissible q e).card -
+                              Gauss.haarMean f| <
+                          ε
+def FlatSpectrum.Gauss.IndependentAt : {d : ℕ} → ℕ → (Fin d → ℕ) → Prop :=
+fun {d} q e =>
+  ∀ (c : Fin d → ℤ),
+    (∀ (F : Type) [inst : Field F] [Fintype F] [CharP F q] (θ : MulChar F ℂ),
+        (∑ i, if θ ^ e i = 1 then c i else 0) = 0) →
+      ∀ (i : Fin d), c i = 0
+def FlatSpectrum.Gauss.admissible : {d : ℕ} →
+  (q : ℕ) → [Fact (Nat.Prime q)] → (Fin d → ℕ) → Finset (Gauss.Character q) :=
+fun {d} q [Fact (Nat.Prime q)] e => {χ | ∀ (i : Fin d), χ ^ e i ≠ 1}
+def FlatSpectrum.Gauss.point : {q d : ℕ} → [Fact (Nat.Prime q)] → (Fin d → ℕ) → Gauss.Character q → Fin d → ℂ :=
+fun {q d} [Fact (Nat.Prime q)] e χ i => -Transfer.gamma ⇑ZMod.stdAddChar ⇑(χ ^ e i)
+def FlatSpectrum.Gauss.haarMean : {d : ℕ} → ((Fin d → ℂ) → ℝ) → ℝ :=
+fun {d} f => ∫ (z : Fin d → Circle), f (Gauss.embed z) ∂MeasureTheory.Measure.haarMeasure ⊤
+def FlatSpectrum.Gauss.sample : (q : ℕ) → ℕ → [Fact (Nat.Prime q)] → Finset (Gauss.Character q) :=
+fun q d [Fact (Nat.Prime q)] =>
+  have x := Fintype.ofFinite (Gauss.Character q);
+  {χ | 4 * d < orderOf χ}
+def FlatSpectrum.Gauss.phases : {q : ℕ} → [Fact (Nat.Prime q)] → (d : ℕ) → Gauss.Character q → Fin d → ℂ :=
+fun {q} [Fact (Nat.Prime q)] d χ i => Transfer.gamma ⇑ZMod.stdAddChar ⇑(χ ^ (2 * (↑i + 1)))
+def FlatSpectrum.energy : {n : ℕ} → (G : SimpleGraph (Fin n)) → [DecidableRel G.Adj] → ℝ :=
+fun {n} G [DecidableRel G.Adj] => ∑ i, |⋯.eigenvalues i|
+def FlatSpectrum.lambdaStar : {n : ℕ} → (G : SimpleGraph (Fin n)) → [DecidableRel G.Adj] → ℕ → ℝ :=
+fun {n} G [DecidableRel G.Adj] k => spectralNorm (center k (SimpleGraph.adjMatrix ℝ G))
+def FlatSpectrum.center : {n : ℕ} → ℕ → Mat n → Mat n :=
+fun {n} k A => A - Matrix.of fun x x_1 => ↑k / ↑n
+def FlatSpectrum.spectralNorm : {n : ℕ} → Mat n → ℝ :=
+fun {n} A => ‖LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin A)‖
+def FlatSpectrum.scale : ℝ → ℝ :=
+fun ρ => √(ρ * (1 - ρ))
+def FlatSpectrum.Circulant.IsCirculant : {q : ℕ} → SimpleGraph (Fin q) → Prop :=
+fun {q} H => ∃ e S, ∀ (i j : Fin q), H.Adj i j ↔ e i - e j ∈ S
+def FlatSpectrum.RegularConclusion : ℝ → (ℕ → ℕ) → Prop :=
+fun ρ k =>
+  ∃ G L,
+    (∀ᶠ (n : ℕ) in atTop, (G n).IsRegularOfDegree (k n) ∧ lambdaStar (G n) (k n) ≤ L n) ∧
+      Tendsto (fun n => L n / √↑n) atTop (𝓝 (scale ρ)) ∧
+        Tendsto (fun n => energy (G n) / (scale ρ * (↑n * √↑n))) atTop (𝓝 1)
+def FlatSpectrum.EnergyBudget : ℝ → Prop :=
+fun ρ =>
+  ∀ (ε : ℝ),
+    0 < ε → ∀ᶠ (n : ℕ) in atTop, ∃ G, ↑G.edgeFinset.card ≤ ρ * ↑n ^ 2 / 2 ∧ (1 - ε) * scale ρ * (↑n * √↑n) ≤ energy G
+def FlatSpectrum.PreliminaryInput : ℝ → Prop :=
+fun ρ =>
+  ∀ (k : ℕ → ℕ),
+    (∀ᶠ (n : ℕ) in atTop, k n < n ∧ Even (n * k n)) →
+      Tendsto (fun n => ↑(k n) / ↑n) atTop (𝓝 ρ) →
+        ∃ G₀ L,
+          Tendsto (fun n => L n / √↑n) atTop (𝓝 (scale ρ)) ∧
+            ((fun n => ∑ i, degreeError G₀ k n i ^ 2) =o[atTop] fun n => ↑n ^ 2) ∧
+              ∀ᶠ (n : ℕ) in atTop, lambdaStar (G₀ n) (k n) ≤ L n
+def FlatSpectrum.PathInput : ℝ → Prop :=
+fun ρ =>
+  ∀ (k : ℕ → ℕ) (G₀ : GraphSeq),
+    (∀ᶠ (n : ℕ) in atTop, k n < n ∧ Even (n * k n)) →
+      Tendsto (fun n => ↑(k n) / ↑n) atTop (𝓝 ρ) →
+        ((fun n => ∑ i, degreeError G₀ k n i ^ 2) =o[atTop] fun n => ↑n ^ 2) →
+          (∃ C, ∀ᶠ (n : ℕ) in atTop, lambdaStar (G₀ n) (k n) ≤ C * √↑n) →
+            ∃ G,
+              ∀ᶠ (n : ℕ) in atTop,
+                (G n).IsRegularOfDegree (k n) ∧
+                  Nonempty
+                    (Repair.ChangeLog (SimpleGraph.adjMatrix ℝ (G n)) (SimpleGraph.adjMatrix ℝ (G₀ n))
+                      (degreeError G₀ k n) (Repair.budget (degreeError G₀ k n)))
+def FlatSpectrum.MatchingInput : ℝ → Prop :=
+fun ρ =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      δ < 1 / 4 →
+        ∃ d D j f g opp,
+          Function.Injective j ∧
+            (∀ (i : Fin d), j i ≠ 0) ∧
+              (∀ (i : Fin d), |j i| ≤ ↑D) ∧
+                (∀ (i : Fin d),
+                    j (opp i) = -j i ∧ f (opp i) = (starRingEnd ℂ) (f i) ∧ g (opp i) = (starRingEnd ℂ) (g i)) ∧
+                  1 - δ ≤ ∑ i, ‖f i‖ ^ 2 ∧
+                    ∑ i, |‖f i‖ - ‖g i‖| ≤ δ ∧
+                      ∀ (z : ℂ),
+                        ‖z‖ = 1 →
+                          (∃ r,
+                              ↑r = ∑ i, f i * z ^ j i ∧
+                                -(1 + δ) * (ρ / Transfer.sigma ρ) ≤ r ∧ r ≤ (1 + δ) * ((1 - ρ) / Transfer.sigma ρ)) ∧
+                            ‖∑ i, g i * z ^ j i‖ ≤ 1 + δ
+def FlatSpectrum.GaussInput : Prop :=
+∀ (d D : ℕ) (j : Fin d → ℤ) (η : Fin d → ℂ),
+  Function.Injective j →
+    (∀ (i : Fin d), |j i| ≤ ↑D) →
+      (∀ (i : Fin d), ‖η i‖ = 1) →
+        ∀ (τ : ℝ),
+          0 < τ →
+            ∀ᶠ (q : ℕ) in atTop,
+              Nat.Prime q →
+                ∃ F x x_1,
+                  Fintype.card F = q ∧
+                    ∃ χ ψ,
+                      Transfer.AdditivePhase ψ ∧
+                        χ 0 = 0 ∧
+                          (∀ (a b : F), χ (a * b) = χ a * χ b) ∧
+                            (∀ (t : F), t ≠ 0 → ‖χ t‖ = 1) ∧
+                              (∀ (m : ℤ), m ≠ 0 → |m| ≤ 4 * ↑D → ∃ a, a ≠ 0 ∧ χ a ^ m ≠ 1) ∧
+                                ∀ (i : Fin d), 0 < j i → ‖Transfer.gamma ψ (Transfer.evenPower χ j i) - η i‖ ≤ τ
+def FlatSpectrum.SigningInput : Prop :=
+∃ C,
+  0 ≤ C ∧
+    ∀ (R I : Type) [inst : Fintype R] [inst_1 : Fintype I] [inst_2 : DecidableEq I] (M : R → I → ℝ),
+      Fintype.card I ≤ Fintype.card R →
+        (∀ (r : R) (i : I), |M r i| ≤ 1) →
+          Discrepancy.Signing M fun j => C * √(↑j * Real.log (16 * ↑(Fintype.card R) / ↑j))
+'FlatSpectrum.Matching.first_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.second_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.arc_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.arc_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.coeff_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.coeff_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.card_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.weight_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.smooth_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.sum_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.kernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.kernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.kernel_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.kernel_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.weight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.zero_mem_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.kernel_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.range_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.active_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.sum_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.range_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Bias.energy_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.biased_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.edge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.edge_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.adj_trace_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.rest_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.bounds_of_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.chirpConstant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.chirpPhase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.chirp_schwartz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.chirp_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.chirp_magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.chirp_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.chirp_magnitude_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.norm_chirpCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.chirpCoeff_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.chirpCoeff_match_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.chirpCoeff_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.exists_chirpWindow_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.exists_chirpWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.ChirpWindow.complexSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.ChirpWindow.complexCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.ChirpWindow.summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.ChirpWindow.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.ChirpWindow.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.limits_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.prime_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.graph_of_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.binary_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.graph_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.cap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.exists_of_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.exists_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.primeInput_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.fourier_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.round_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Circulant.retune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.restrictMat_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.restrictMat_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.restrictMat_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.restrictMat_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.restrictMat_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.restrictMat_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.restrictMat_centered_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.prefix_mass_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.restrictMat_deviations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.restrictMat_variance_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.regular_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.sequence_of_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.FourierSet.trace_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.cyclicMin_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.FourierSet.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.traceScale_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.cyclic_min_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.prime_cyclic_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Discrepancy.gap_le_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Discrepancy.gap_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Discrepancy.reverse_or_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Discrepancy.Dyadic.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Discrepancy.active_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Discrepancy.dyadic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Discrepancy.round_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Discrepancy.adjust_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Discrepancy.adjust_with_constant_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Discrepancy.discrepancy_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.diag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.trace_against_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.energy_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.compressed_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.diagonal_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.finite_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.scalar_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.character_exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.independent_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.card_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.card_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.character_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.high_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.standard_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.norm_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.continuous_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.haarMean_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.haarMean_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.card_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.positive_high_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.gaussInput_of_rojasLeon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.matching_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Examples.singleton_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Examples.matching_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Examples.matching_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Examples.matching_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Examples.matching_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.carr_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.carr_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.carr_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.phase_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.phase_mul_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.matchingInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.summable_leftCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.summable_rightCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.leftCoeff_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.summable_exchange_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.tendsto_exchange_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.exists_exchange_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.finish_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.regular_from_preliminary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.rootPhase_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.fractional_at_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.fractional_at_of_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.fractional_of_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.fractional_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.frameGram_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.frameGram_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.frameGram_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.frameGram_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.welch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.power_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.trace_square_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.eig_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.center_zero_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.exists_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.degree_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.remove_constant_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.regular_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.trace_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.half_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.half_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.half_seed_of_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.quadratic_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.half_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.half_density_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.HalfRegular.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.HalfRegular.Kernel.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.HalfRegular.Kernel.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.HalfRegular.Kernel.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.HalfRegular.Kernel.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.HalfRegular.degree_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.HalfRegular.preliminary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.HalfRegular.scale_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.HalfRegular.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.HalfRegular.error_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.half_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.half_regular_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.analytic_of_two_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.energy_of_two_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.haarMean_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.average_remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Gauss.high_order_equidistribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.energy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.energy_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.budgetDegree_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.budgetDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.budgetDegree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.budgetDegree_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.budgetDegree_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.budgetDegree_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.edge_density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.energy_eventually_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.content_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.primitive_of_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.primitive_of_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.content_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.recover_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.frequency_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.frequency_ne_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.exists_separating_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.exists_nonzero_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.leading_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.derivative_outside_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.coefficient_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.band_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.tail_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.label_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.labels_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.distance_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.fiber_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.weight_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.paley_regular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.constant_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.cross_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.Room.path3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.Room.path4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.ChangeLog.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.ChangeLog.sum_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.ChangeLog.card_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.Adequate.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.eventually_adequate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.cast_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.even_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.next_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.Switch.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.Switch.reduction_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.Room.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.Valid.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.Valid.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.Adequate.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.pathInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Preliminary.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Preliminary.errors_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.primeFourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.PrimeRestrict.lost_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.PrimeRestrict.regular_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.PrimeRestrict.center_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.PrimeRestrict.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.PrimeRestrict.degree_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.preliminary_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.regular_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.nearby_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.nearby_primes_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.mon_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.push_zero' depends on axioms: [propext]
+'FlatSpectrum.Matching.Primitive.push_succ' depends on axioms: [propext]
+'FlatSpectrum.Matching.Primitive.tail_push' depends on axioms: [propext, Quot.sound]
+'FlatSpectrum.Matching.Primitive.push_inj' depends on axioms: [propext, Quot.sound]
+'FlatSpectrum.Matching.Primitive.neg_push' depends on axioms: [propext, Quot.sound]
+'FlatSpectrum.Matching.Primitive.mon_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.push_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.mem_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.neg_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.conv_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.d_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.conv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.d_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.eval_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.eval_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.sum_newS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.new_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.new_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.new_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.Stage.energy_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.exists_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.project_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.project_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.Primitive.mon_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.primitive_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.quadratic_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.quadratic_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.quadratic_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Discrepancy.discrepancy_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.P_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.P_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.centered_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.P_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.centered_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.centered_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.centered_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.shrink_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.shrink_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.shrink_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.correction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.le_maxError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.maxError_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.delta_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.shrink_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.shrink_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.shrink_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.shrink_row_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.compressed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Recenter.compressed_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.regular_energy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.budget_of_flat_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.one_sixth_of_flat_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.spectral_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.centered_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.flat_of_preliminary_and_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.euclidean_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.euclidean_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.euclidean_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.dot_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.weighted_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.weighted_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.load_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.symmetric_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.euclidean_le_of_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.euclidean_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.transpose_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.opNorm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.repair_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.repair_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.guarded_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.entry_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.total_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.one_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.net_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.net_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.ChangeLog.norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.budget_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.pairs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.budget_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.ChangeLog.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.repair_littleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.fixed_density_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.half_density_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.seed_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.seed_of_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.seed_of_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.budget_of_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.budget_of_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.recursive_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.partial_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.sign_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.signingInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.switch3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Repair.switch4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.exp_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.bin_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.same_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.price_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.all_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Spencer.price_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.matching_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.fractional_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.fractional_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.prime_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.preliminary_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.flat_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.graph_energy_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.graph_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.one_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.orderR_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.sigma_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.seed_mem_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.seed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.variance_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.difference_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.sum_zero_of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.multiplicative_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.additive_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.gauss_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.EvenModes.unit_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.EvenModes.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.EvenModes.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.EvenModes.mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.EvenModes.even_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.EvenModes.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.EvenModes.fourier_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.phase_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.phase_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.EvenModes.fourier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.fourier_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.EvenModes.seed_fourier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.fractional_circulant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.FractionalKernel.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.FractionalKernel.marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.FractionalKernel.variance_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.choose_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.AdditivePhase.atZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.AdditivePhase.conj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.AdditivePhase.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.AdditivePhase.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.AdditivePhase.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.AdditivePhase.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.FractionalKernel.centered_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.FractionalKernel.operator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.FractionalKernel.opNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.EvenModes.ofHighOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.AdditivePhase.gamma_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Transfer.EvenModes.opposite_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.threshold_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.threshold_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.adjacency_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.spanning_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.adjacency_mass_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.deletion_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.trim_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.trim_to_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.uniform_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.real_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.reindex_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.SeriesPair.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.matching_of_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.turan_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.turan_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.turan_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Turan.primes_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Turan.power_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.turan_linear_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.turan_linear_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.budget_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.both_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.eval_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.both_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.finite_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.Matching.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.welchNumber_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.welch_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.harmonic_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.harmonic_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.harmonic_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.harmonic_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.FourierSet.isHarmonicFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.FourierSet.coherence_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.welch_scale_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.harmonic_frames' depends on axioms: [propext, Classical.choice, Quot.sound]

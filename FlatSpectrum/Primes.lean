@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Linarith
 The weak prime number theorem gives a prime in each fixed relative interval
 at sufficiently large scales. Choosing extremal primes gives a single
 sequence working for every interval width. Restriction needs primes above
-the desired order, whereas the isolated-vertex padding in §5 uses primes below.
+the desired order, and the optional construction by padding uses primes below.
 -/
 
 @[expose] public section
