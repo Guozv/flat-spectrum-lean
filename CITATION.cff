@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the exact version of the Lean source used in your verification."
+type: software
+title: "Flat nontrivial spectra at a prescribed graph density"
+authors:
+  - family-names: Guo
+    given-names: Ziyang
+version: "1.0.0"
+repository-code: "https://github.com/Guozv/flat-spectrum-lean"
+license: Apache-2.0
+abstract: >-
+  A Lean 4 formalization of spectral and graph energy bounds for regular
+  simple graphs at a fixed limiting density. The general results take the
+  prime-field specialization of Rojas-León (2024), Theorem 4, as an
+  explicit hypothesis. Includes a standalone check of the quantifiers in
+  Nikiforov's Conjecture 5. Developed with substantial assistance from
+  OpenAI Codex and released for independent review.
+keywords:
+  - Lean 4
+  - formal verification
+  - spectral graph theory
+  - graph energy

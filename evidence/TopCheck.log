@@ -1,0 +1,122 @@
+FlatSpectrum.flat_spectra {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) (k : ℕ → ℕ)
+  (hadm : ∀ᶠ (n : ℕ) in atTop, k n < n ∧ Even (n * k n)) (hk : Tendsto (fun (n : ℕ) => ↑(k n) / ↑n) atTop (𝓝 ρ)) :
+  ∃ (G : GraphSeq),
+    (∀ᶠ (n : ℕ) in atTop, (G n).IsRegularOfDegree (k n)) ∧
+      Tendsto (fun (n : ℕ) => lambdaStar (G n) (k n) / (scale ρ * √↑n)) atTop (𝓝 1) ∧
+        Tendsto (fun (n : ℕ) => energy (G n) / (scale ρ * (↑n * √↑n))) atTop (𝓝 1)
+'FlatSpectrum.flat_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlatSpectrum.graph_energy_sequence {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2) :
+  ∃ (G : GraphSeq),
+    (∀ᶠ (n : ℕ) in atTop, (G n).IsRegularOfDegree (budgetDegree ρ n) ∧ ↑(G n).edgeFinset.card ≤ ρ * ↑n ^ 2 / 2) ∧
+      Tendsto (fun (n : ℕ) => energy (G n) / (scale ρ * (↑n * √↑n))) atTop (𝓝 1)
+'FlatSpectrum.graph_energy_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def FlatSpectrum.GraphSeq : Type :=
+(n : ℕ) → SimpleGraph (Fin n)
+def FlatSpectrum.budgetDegree : ℝ → ℕ → ℕ :=
+fun (ρ : ℝ) (n : ℕ) => 2 * ⌊ρ * ↑n / 2⌋₊
+def FlatSpectrum.scale : ℝ → ℝ :=
+fun (ρ : ℝ) => √(ρ * (1 - ρ))
+def FlatSpectrum.energy : {n : ℕ} → (G : SimpleGraph (Fin n)) → [DecidableRel G.Adj] → ℝ :=
+fun {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] => ∑ i : Fin n, |⋯.eigenvalues i|
+def FlatSpectrum.lambdaStar : {n : ℕ} → (G : SimpleGraph (Fin n)) → [DecidableRel G.Adj] → ℕ → ℝ :=
+fun {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (k : ℕ) =>
+  spectralNorm (center k (SimpleGraph.adjMatrix ℝ G))
+def FlatSpectrum.spectralNorm : {n : ℕ} → Mat n → ℝ :=
+fun {n : ℕ} (A : Mat n) => ‖LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin A)‖
+def FlatSpectrum.center : {n : ℕ} → ℕ → Mat n → Mat n :=
+fun {n : ℕ} (k : ℕ) (A : Mat n) => A - Matrix.of fun (x x_1 : Fin n) => ↑k / ↑n
+def FlatSpectrum.RojasLeon : Prop :=
+∀ (d : ℕ),
+  0 < d →
+    ∀ (e : Fin d → ℕ),
+      (∀ (i : Fin d), 0 < e i) →
+        ∀ (f : (Fin d → ℂ) → ℝ),
+          Continuous f →
+            ∀ (ε : ℝ),
+              0 < ε →
+                ∀ᶠ (q : ℕ) in atTop,
+                  ∀ [inst : Fact (Nat.Prime q)],
+                    (∀ (i : Fin d), q.Coprime (e i)) →
+                      Gauss.IndependentAt q e →
+                        |(∑ χ ∈ Gauss.admissible q e, f (Gauss.point e χ)) / ↑(Gauss.admissible q e).card -
+                              Gauss.haarMean f| <
+                          ε
+def FlatSpectrum.Gauss.IndependentAt : {d : ℕ} → ℕ → (Fin d → ℕ) → Prop :=
+fun {d : ℕ} (q : ℕ) (e : Fin d → ℕ) =>
+  ∀ (c : Fin d → ℤ),
+    (∀ (F : Type) [inst : Field F] [Fintype F] [CharP F q] (θ : MulChar F ℂ),
+        (∑ i : Fin d, if θ ^ e i = 1 then c i else 0) = 0) →
+      ∀ (i : Fin d), c i = 0
+@[reducible] def FlatSpectrum.Gauss.Character : ℕ → Type :=
+fun (q : ℕ) => MulChar (ZMod q) ℂ
+def FlatSpectrum.Gauss.admissible : {d : ℕ} →
+  (q : ℕ) → [Fact (Nat.Prime q)] → (Fin d → ℕ) → Finset (Gauss.Character q) :=
+fun {d : ℕ} (q : ℕ) [Fact (Nat.Prime q)] (e : Fin d → ℕ) => {χ : Gauss.Character q | ∀ (i : Fin d), χ ^ e i ≠ 1}
+def FlatSpectrum.Gauss.point : {q d : ℕ} → [Fact (Nat.Prime q)] → (Fin d → ℕ) → Gauss.Character q → Fin d → ℂ :=
+fun {q d : ℕ} [Fact (Nat.Prime q)] (e : Fin d → ℕ) (χ : Gauss.Character q) (i : Fin d) =>
+  -Transfer.gamma ⇑ZMod.stdAddChar ⇑(χ ^ e i)
+def FlatSpectrum.Transfer.gamma.{u_1} : {G : Type u_1} → [Fintype G] → (G → ℂ) → (G → ℂ) → ℂ :=
+fun {G : Type u_1} [Fintype G] (ψ w : G → ℂ) => (∑ t : G, w t * ψ t) / ↑√(Transfer.orderR G)
+def FlatSpectrum.Gauss.haarMean : {d : ℕ} → ((Fin d → ℂ) → ℝ) → ℝ :=
+fun {d : ℕ} (f : (Fin d → ℂ) → ℝ) => ∫ (z : Fin d → Circle), f (Gauss.embed z) ∂MeasureTheory.Measure.haarMeasure ⊤
+def FlatSpectrum.Gauss.sample : (q : ℕ) → ℕ → [Fact (Nat.Prime q)] → Finset (Gauss.Character q) :=
+fun (q d : ℕ) [Fact (Nat.Prime q)] =>
+  have x := Fintype.ofFinite (Gauss.Character q);
+  {χ : Gauss.Character q | 4 * d < orderOf χ}
+def FlatSpectrum.Gauss.phases : {q : ℕ} → [Fact (Nat.Prime q)] → (d : ℕ) → Gauss.Character q → Fin d → ℂ :=
+fun {q : ℕ} [Fact (Nat.Prime q)] (d : ℕ) (χ : Gauss.Character q) (i : Fin d) =>
+  Transfer.gamma ⇑ZMod.stdAddChar ⇑(χ ^ (2 * (↑i + 1)))
+FlatSpectrum.Gauss.high_order_equidistribution {d : ℕ} (external : RojasLeon) (hd : 0 < d) (f : (Fin d → ℂ) → ℝ)
+  (hf : Continuous f) (ε : ℝ) (he : 0 < ε) :
+  ∀ᶠ (q : ℕ) in atTop,
+    ∀ [inst : Fact (Nat.Prime q)],
+      0 < (Gauss.sample q d).card ∧
+        |(∑ χ ∈ Gauss.sample q d, f (Gauss.phases d χ)) / ↑(Gauss.sample q d).card - Gauss.haarMean f| < ε
+FlatSpectrum.gaussInput_of_rojasLeon (h : RojasLeon) : GaussInput
+'FlatSpectrum.Gauss.high_order_equidistribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSpectrum.gaussInput_of_rojasLeon' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem FlatSpectrum.flat_spectra : ∀ {ρ : ℝ},
+  RojasLeon →
+    0 < ρ →
+      ρ < 1 →
+        ∀ (k : ℕ → ℕ),
+          (∀ᶠ (n : ℕ) in atTop, k n < n ∧ Even (n * k n)) →
+            Tendsto (fun (n : ℕ) => ↑(k n) / ↑n) atTop (𝓝 ρ) →
+              ∃ (G : GraphSeq),
+                (∀ᶠ (n : ℕ) in atTop, (G n).IsRegularOfDegree (k n)) ∧
+                  Tendsto (fun (n : ℕ) => lambdaStar (G n) (k n) / (scale ρ * √↑n)) atTop (𝓝 1) ∧
+                    Tendsto (fun (n : ℕ) => energy (G n) / (scale ρ * (↑n * √↑n))) atTop (𝓝 1) :=
+⋯
+theorem FlatSpectrum.graph_energy_sequence : ∀ {ρ : ℝ},
+  RojasLeon →
+    0 < ρ →
+      ρ ≤ 1 / 2 →
+        ∃ (G : GraphSeq),
+          (∀ᶠ (n : ℕ) in atTop, (G n).IsRegularOfDegree (budgetDegree ρ n) ∧ ↑(G n).edgeFinset.card ≤ ρ * ↑n ^ 2 / 2) ∧
+            Tendsto (fun (n : ℕ) => energy (G n) / (scale ρ * (↑n * √↑n))) atTop (𝓝 1) :=
+⋯
+FlatSpectrum.graph_energy {ρ : ℝ} (external : RojasLeon) (hρ : 0 < ρ) (hρ' : ρ < 1) : EnergyBudget ρ
+def FlatSpectrum.EnergyBudget : ℝ → Prop :=
+fun (ρ : ℝ) =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∀ᶠ (n : ℕ) in atTop,
+        ∃ (G : SimpleGraph (Fin n)), ↑G.edgeFinset.card ≤ ρ * ↑n ^ 2 / 2 ∧ (1 - ε) * scale ρ * (↑n * √↑n) ≤ energy G
+'FlatSpectrum.graph_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZMod.stdAddChar_coe {N : ℕ} [NeZero N] (j : ℤ) : ZMod.stdAddChar ↑j = Complex.exp (2 * ↑Real.pi * Complex.I * ↑j / ↑N)
+FlatSpectrum.Gauss.haarMean_const (d : ℕ) (c : ℝ) : (Gauss.haarMean fun (x : Fin d → ℂ) => c) = c
+FlatSpectrum.Gauss.independent_of_injective {q d : ℕ} [Fact (Nat.Prime q)] {e : Fin d → ℕ} (hinj : Function.Injective e)
+  (hp : ∀ (i : Fin d), 0 < e i) (hc : ∀ (i : Fin d), q.Coprime (e i)) : Gauss.IndependentAt q e
+FlatSpectrum.Gauss.card_small (q B : ℕ) [Fact (Nat.Prime q)] :
+  {χ : Gauss.Character q | orderOf χ ≤ B}.card ≤ B.factorial
+FlatSpectrum.Gauss.average_remove {ι : Type} [DecidableEq ι] {s t : Finset ι} {f : ι → ℝ} {M : ℝ} (h : t ⊆ s)
+  (ht : 0 < t.card) (hb : ∀ i ∈ s, |f i| ≤ M) :
+  |(∑ i ∈ t, f i) / ↑t.card - (∑ i ∈ s, f i) / ↑s.card| ≤ 2 * M * ↑(s \ t).card / ↑s.card
+FlatSpectrum.Gauss.haarMean_neg {d : ℕ} (f : (Fin d → ℂ) → ℝ) :
+  (Gauss.haarMean fun (x : Fin d → ℂ) => f (-x)) = Gauss.haarMean f
+Audit.nikiforov_five {c : ℝ} (external : RojasLeon) (hc : 0 < c) (hc' : c ≤ 1 / 2) (ε : ℝ) :
+  0 < ε →
+    ∀ᶠ (n : ℕ) in atTop,
+      ∃ (G : SimpleGraph (Fin n)),
+        ↑G.edgeFinset.card ≤ c * ↑n ^ 2 / 2 ∧ (1 - ε) * √(c * (1 - c)) * (↑n * √↑n) ≤ energy G
+'Audit.nikiforov_five' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+/.lake/
+/audit/
+*.olean
+*.ilean
+__pycache__/
+.DS_Store

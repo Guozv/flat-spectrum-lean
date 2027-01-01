@@ -1,0 +1,49 @@
+import FlatSpectrum
+
+/- Independent type checks run as a client of the public library. -/
+open Filter Topology FlatSpectrum
+open scoped Classical
+
+example : SigningInput := signingInput
+example {ρ : ℝ} (a : 0 < ρ) (b : ρ < 1) : MatchingInput ρ := matchingInput a b
+example {ρ : ℝ} (a : 0 < ρ) (b : ρ < 1) : PathInput ρ := pathInput a b
+example : RegularConclusion (1/2) (budgetDegree (1/2)) := half_regular_budget
+
+section Main
+variable (ext : RojasLeon) {ρ : ℝ} (a : 0 < ρ) (b : ρ < 1)
+example : GaussInput := gaussInput_of_rojasLeon ext
+example {d : ℕ} (hd : 0 < d) (f : (Fin d → ℂ) → ℝ) (hf : Continuous f)
+    (ε : ℝ) (he : 0 < ε) :
+    ∀ᶠ q : ℕ in atTop, ∀ [Fact q.Prime], 0 < (Gauss.sample q d).card ∧
+      |(∑ χ ∈ Gauss.sample q d, f (Gauss.phases d χ)) / ((Gauss.sample q d).card : ℝ) -
+        Gauss.haarMean f| < ε :=
+  Gauss.high_order_equidistribution ext hd f hf ε he
+
+example : FractionalInput ρ := fractional_theorem ext a b
+example : PreliminaryInput ρ := preliminary_theorem ext a b
+
+example (k : ℕ → ℕ) (ok : ∀ᶠ n in atTop, k n < n ∧ Even (n * k n))
+    (density : Tendsto (fun n => (k n : ℝ) / n) atTop (𝓝 ρ)) :
+    ∃ G : (n : ℕ) → SimpleGraph (Fin n),
+      (∀ᶠ n in atTop, (G n).IsRegularOfDegree (k n)) ∧
+      Tendsto (fun n => lambdaStar (G n) (k n) / (√(ρ * (1-ρ)) * √(n : ℝ))) atTop (𝓝 1) ∧
+      Tendsto (fun n => energy (G n) / (√(ρ * (1-ρ)) * ((n : ℝ) * √(n : ℝ)))) atTop (𝓝 1) :=
+  flat_spectra ext a b k ok density
+
+example (q k : ℕ → ℕ) (inf : Tendsto q atTop atTop)
+    (ok : ∀ᶠ n in atTop, (q n).Prime ∧ k n < q n ∧ Even (k n))
+    (density : Tendsto (fun n => (k n : ℝ) / q n) atTop (𝓝 ρ)) :
+    ∃ G : (n : ℕ) → SimpleGraph (Fin (q n)),
+      (∀ᶠ n in atTop, Circulant.IsCirculant (G n) ∧ (G n).IsRegularOfDegree (k n)) ∧
+      Tendsto (fun n => lambdaStar (G n) (k n) / (scale ρ * √(q n : ℝ))) atTop (𝓝 1) ∧
+      Tendsto (fun n => energy (G n) / (scale ρ * ((q n : ℝ) * √(q n : ℝ)))) atTop (𝓝 1) :=
+  prime_theorem ext a b q k inf ok density
+
+example (h : ρ ≤ 1/2) :
+    ∃ G : GraphSeq, (∀ᶠ n in atTop, (G n).IsRegularOfDegree (budgetDegree ρ n) ∧
+        ((G n).edgeFinset.card : ℝ) ≤ ρ * (n : ℝ)^2 / 2) ∧
+      Tendsto (fun n => energy (G n) / (scale ρ * ((n : ℝ) * √(n : ℝ)))) atTop (𝓝 1) :=
+  graph_energy_sequence ext a h
+
+example : EnergyBudget (1/6) := one_sixth ext
+end Main
